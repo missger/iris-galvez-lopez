@@ -1,5 +1,5 @@
 ---
-import Logo from './Logo.astro';
+import MonogramaIG from './MonogramaIG.astro';
 import Boton from './Boton.astro';
 import { ruta } from '../lib/ruta';
 const enlaces = [
@@ -8,7 +8,7 @@ const enlaces = [
 ---
 <header class="encabezado">
   <div class="contenedor fila">
-    <a href={ruta('/#inicio')} class="marca" aria-label="Iris Gálvez López, inicio" transition:name="logo"><Logo /></a>
+    <a href={ruta('/#inicio')} class="marca" aria-label="Iris Gálvez López, inicio" transition:name="logo"><MonogramaIG tamano={46} /></a>
     <nav aria-label="Secciones" class="nav">
       <ul role="list">{enlaces.map(([id, t]) => <li><a href={ruta(`/#${id}`)}>{t}</a></li>)}</ul>
     </nav>
