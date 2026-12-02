@@ -1,0 +1,65 @@
+---
+import Foto from './Foto.astro';
+import Boton from './Boton.astro';
+import Icono, { type NombreIcono } from './Icono.astro';
+import { perfil } from '../data/perfil';
+const tarjetas: { icono: NombreIcono; titulo: string; texto: string }[] = [
+  { icono: 'personas', titulo: 'Capacitaciones corporativas', texto: 'Clima laboral, buen trato y Ley Karin, servicio al cliente y trabajo en equipo, con aprendizaje experiencial y outdoor training.' },
+  { icono: 'microfono', titulo: 'Charlas de bienestar y liderazgo ético', texto: 'Desde la psicología y la ética: liderar con propósito, cuidar a las personas y comunicar mejor.' },
+  { icono: 'hoja', titulo: 'Experiencias de reconexión', texto: 'Comer con consciencia, viajar para reconectar y celebrar en equipo: el bienestar también se vive en la mesa.' },
+];
+---
+<section id="bienestar" class="seccion bienestar" aria-labelledby="bienestar-titulo">
+  <div class="contenedor rejilla">
+    <figure class="retrato" data-reveal>
+      <Foto id="retrato" alt="Retrato de Iris Gálvez López, psicóloga, con blazer blanco" sizes="(min-width: 1024px) 38vw, 100vw" />
+    </figure>
+    <div class="texto">
+      <p class="eyebrow">Psicóloga · Bienestar</p>
+      <h2 id="bienestar-titulo" class="display titulo">El equilibrio también <em>se cocina</em></h2>
+      <p class="bajada">Soy psicóloga laboral y capacitadora hace 20 años. Desde la psicología y la ética integro el bienestar en cada experiencia: en una capacitación, en una charla o alrededor de una mesa.</p>
+      <ul role="list" class="formacion">
+        {perfil.formacion.map((f) => <li><Icono nombre="check" tamano={18} /><span>{f}</span></li>)}
+      </ul>
+      <ul role="list" class="temas" aria-label="Temas de capacitación">
+        {perfil.capacitaciones.map((c) => <li>{c}</li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="contenedor">
+    <ul role="list" class="tarjetas">
+      {tarjetas.map((t) => (
+        <li data-reveal>
+          <Icono nombre={t.icono} tamano={28} />
+          <h3 class="display">{t.titulo}</h3>
+          <p>{t.texto}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="cta"><Boton cotiza tipo="capacitacion" icono="calendario">Agenda una charla o capacitación</Boton></div>
+  </div>
+</section>
+<style>
+  .bienestar { background: #FFFFFF; }
+  .rejilla { display: grid; gap: var(--space-10); }
+  .retrato { margin-inline: calc(-1 * var(--page-inset)); }
+  .retrato :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
+  .texto { display: grid; gap: var(--space-6); align-content: start; }
+  .formacion { display: grid; gap: var(--space-4); margin-top: var(--space-2); }
+  .formacion li { display: grid; grid-template-columns: 18px 1fr; gap: var(--space-3); align-items: start; }
+  .formacion :global(svg) { color: var(--rojo); margin-top: 4px; }
+  .temas { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .temas li { font-size: 0.875rem; padding: var(--space-1) var(--space-3); border: var(--filete); border-radius: var(--radius-pill); }
+  .tarjetas { display: grid; gap: var(--space-4); margin-top: var(--space-16); }
+  .tarjetas li { display: grid; gap: var(--space-3); padding: var(--space-8); border: var(--filete); background: var(--marfil); }
+  .tarjetas :global(svg) { color: var(--rojo); }
+  .tarjetas h3 { font-size: 1.5rem; line-height: 1.15; }
+  .tarjetas p { color: var(--muted); }
+  .cta { margin-top: var(--space-10); }
+  @media (max-width: 420px) { .cta :global(.boton) { white-space: normal; text-align: left; } }
+  @media (min-width: 1024px) {
+    .rejilla { grid-template-columns: 5fr 6fr; gap: var(--space-16); align-items: center; }
+    .retrato { margin-inline: 0; }
+    .tarjetas { grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+  }
+</style>

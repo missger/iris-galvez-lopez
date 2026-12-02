@@ -1,0 +1,47 @@
+---
+import Boton from './Boton.astro';
+import Icono from './Icono.astro';
+import { perfil } from '../data/perfil';
+---
+<section id="contacto" class="seccion contacto" aria-labelledby="contacto-titulo">
+  <div class="contenedor rejilla">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2 id="contacto-titulo" class="display titulo">Conversemos <em>tu evento</em></h2>
+      <p class="bajada">Cuéntame qué quieres celebrar, para cuándo y para cuántas personas. Te respondo por WhatsApp o por correo.</p>
+      <div class="acciones">
+        <Boton cotiza icono="chispa">Crea tu evento</Boton>
+        <Boton href={`https://wa.me/${perfil.whatsapp}`} variante="secundario" icono="whatsapp" externo>{perfil.whatsappVisible}</Boton>
+      </div>
+    </div>
+    <ul role="list" class="datos">
+      <li>
+        <span class="rot">Eventos y capacitaciones</span>
+        <a href={`mailto:${perfil.correos.eventos}`}><Icono nombre="correo" /><span>{perfil.correos.eventos}</span></a>
+      </li>
+      <li>
+        <span class="rot">Prensa y colaboraciones</span>
+        <a href={`mailto:${perfil.correos.prensa}`}><Icono nombre="correo" /><span>{perfil.correos.prensa}</span></a>
+      </li>
+      <li>
+        <span class="rot">Redes</span>
+        <a href={perfil.redes.instagram} target="_blank" rel="noopener"><Icono nombre="instagram" /><span>@irisgalvezlopez</span></a>
+        <a href={perfil.redes.instagramIG} target="_blank" rel="noopener"><Icono nombre="instagram" /><span>@igproducciones_cl</span></a>
+        <a href={perfil.redes.linkedin} target="_blank" rel="noopener"><Icono nombre="linkedin" /><span>LinkedIn</span></a>
+      </li>
+    </ul>
+  </div>
+</section>
+<style>
+  .contacto { background: var(--papel); border-top: var(--filete); }
+  .rejilla { display: grid; gap: var(--space-12); }
+  .bajada { margin-top: var(--space-6); }
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+  .datos { display: grid; gap: var(--space-8); align-content: start; }
+  .datos li { display: grid; gap: var(--space-1); padding-top: var(--space-4); border-top: var(--filete); }
+  .rot { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .datos a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); text-decoration: none; font-size: 1.125rem; overflow-wrap: anywhere; }
+  .datos a :global(svg) { color: var(--rojo); flex: none; }
+  .datos a:hover span { text-decoration: underline; }
+  @media (min-width: 1024px) { .rejilla { grid-template-columns: 7fr 5fr; gap: var(--space-20); } }
+</style>

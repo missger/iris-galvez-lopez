@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import Boton from './Boton.astro';
+import { ruta } from '../lib/ruta';
+const enlaces = [
+  ['camara', 'Cámara'], ['mesa', 'Mesa'], ['destinos', 'Destinos'], ['bienestar', 'Bienestar'], ['eventos', 'Eventos'], ['contacto', 'Contacto'],
+];
+---
+<header class="encabezado">
+  <div class="contenedor fila">
+    <a href={ruta('/#inicio')} class="marca" aria-label="Iris Gálvez López, inicio" transition:name="logo"><Logo /></a>
+    <nav aria-label="Secciones" class="nav">
+      <ul role="list">{enlaces.map(([id, t]) => <li><a href={ruta(`/#${id}`)}>{t}</a></li>)}</ul>
+    </nav>
+    <Boton cotiza class="cta">Crea tu evento</Boton>
+  </div>
+</header>
+<style>
+  .encabezado {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--marfil) 92%, transparent); backdrop-filter: blur(10px);
+    border-bottom: var(--filete);
+  }
+  .fila { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: 60px; }
+  .marca { text-decoration: none; display: inline-flex; align-items: center; min-height: var(--tap); }
+  .nav, .fila :global(.cta) { display: none; }
+  @media (min-width: 1024px) {
+    .nav { display: block; }
+    .nav ul { display: flex; gap: var(--space-6); }
+    .nav a { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .nav a:hover { color: var(--rojo); }
+    .fila :global(.cta) { display: inline-flex; }
+  }
+</style>

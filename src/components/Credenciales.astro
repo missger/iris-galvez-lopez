@@ -1,0 +1,25 @@
+---
+import { perfil } from '../data/perfil';
+---
+<section class="credenciales" aria-label="Trayectoria en cifras">
+  <ul role="list" class="contenedor lista">
+    {perfil.credenciales.map((c) => (
+      <li data-reveal><span class="cifra display">{c.cifra}</span><span class="txt">{c.texto}</span></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .credenciales { border-block: var(--filete); background: var(--papel); }
+  ul.lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: max(var(--page-inset), env(safe-area-inset-left)) max(var(--page-inset), env(safe-area-inset-right)); }
+  li { display: grid; gap: var(--space-1); align-content: start; padding: var(--space-6) var(--space-4) var(--space-6) 0; border-bottom: var(--filete); }
+  li:last-child { grid-column: 1 / -1; border-bottom: 0; }
+  .cifra { font-size: 2rem; color: var(--rojo); font-weight: 600; }
+  .txt { font-size: 0.875rem; color: var(--muted); line-height: 1.45; }
+  @media (min-width: 1024px) {
+    .lista { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    li { padding: var(--space-10) var(--space-6); border-bottom: 0; border-left: var(--filete); }
+    li:first-child { border-left: 0; padding-left: 0; }
+    li:last-child { grid-column: auto; }
+    .cifra { font-size: 3rem; }
+  }
+</style>

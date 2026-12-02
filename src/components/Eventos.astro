@@ -1,0 +1,119 @@
+---
+import Foto from './Foto.astro';
+import Boton from './Boton.astro';
+import Espiral from './Espiral.astro';
+import Logo from './Logo.astro';
+import { servicios } from '../data/servicios';
+import { perfil } from '../data/perfil';
+const pasos = ['Conversamos', 'Diseñamos la experiencia', 'Producimos', 'Lo vives'];
+const galeria = [
+  { id: 'embajada', alt: 'Iris en la Residencia del Embajador del Perú en Chile, junto a la bandera peruana y autoridades' },
+  { id: 'gala-noche', alt: 'Iris de rojo y negro en una gala nocturna con un invitado de bufanda roja' },
+  { id: 'taller', alt: 'Equipo con poleras de colores en el taller de team building “Enciende la energía”' },
+  { id: 'panchita', alt: 'Grupo celebrando en Panchita junto a PROMPERÚ en Chile' },
+];
+---
+<section id="eventos" class="seccion eventos" aria-labelledby="eventos-titulo">
+  <div class="contenedor">
+    <div class="cabeza">
+      <div>
+        <p class="eyebrow">Eventos · IG Producciones</p>
+        <h2 id="eventos-titulo" class="display titulo">Experiencias que unen <em>sabor, cultura y bienestar</em></h2>
+      </div>
+      <div class="intro">
+        <Logo variante="ig" tamano={72} class="logo-ig" />
+        <p class="bajada">Con IG Producciones, mi productora de eventos y capacitaciones, y junto a Paracas Negocios, la red que dirijo hace 16 años, creo eventos que reúnen mis cuatro mundos: la cámara, la mesa, el bienestar y el Perú.</p>
+      </div>
+    </div>
+
+    <ul role="list" class="servicios">
+      {servicios.map((s, i) => (
+        <li data-reveal>
+          <Espiral tamano={36} trazo={3} class="ico" />
+          <span class="num display">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="display">{s.titulo}</h3>
+          <p>{s.texto}</p>
+          <button type="button" class="mas" data-abrir-cotiza data-tipo={s.id} aria-haspopup="dialog">Cotizar<span class="sr-only">: {s.titulo}</span></button>
+        </li>
+      ))}
+    </ul>
+
+    <article class="caso" aria-labelledby="caso-titulo">
+      <figure class="caso-foto" data-reveal>
+        <Foto id="kennedy-escenario" alt="Iris animando en el escenario del 20° aniversario de Kennedy Auditores Consultores, con burbujas y pantalla" sizes="(min-width: 1024px) 34vw, 100vw" />
+      </figure>
+      <div class="caso-texto">
+        <p class="eyebrow">Caso real</p>
+        <h3 id="caso-titulo" class="display">20° aniversario de Kennedy Auditores Consultores</h3>
+        <p>Producción y animación de la celebración: escenario, ambientación y conducción de la noche.</p>
+        <blockquote>“Muchas gracias por confiar en IG Producciones, feliz de animar su evento y quedo muy agradecida por reconocer y valorar nuestro trabajo.”<cite>Iris, en Instagram</cite></blockquote>
+      </div>
+      <figure class="caso-salon" data-reveal>
+        <Foto id="kennedy-salon" alt="Salón del aniversario de Kennedy con mesas, invitados y burbujas decorativas" sizes="(min-width: 1024px) 22vw, 100vw" />
+      </figure>
+    </article>
+
+    <ul role="list" class="galeria" aria-label="Eventos realizados">
+      {galeria.map((g) => <li data-reveal><Foto id={g.id} alt={g.alt} sizes="(min-width: 1024px) 24vw, 50vw" /></li>)}
+    </ul>
+
+    <ol class="pasos" aria-label="Cómo trabajamos">
+      {pasos.map((p, i) => <li data-reveal><span class="display">{i + 1}</span>{p}</li>)}
+    </ol>
+  </div>
+</section>
+<section class="rojo cta-final" aria-labelledby="cta-titulo">
+  <div class="contenedor cta-rejilla">
+    <Espiral tamano={160} trazo={4} class="espiral-final" data-hilo-cierre />
+    <div>
+      <h2 id="cta-titulo" class="display">¿Listo para vivir el Perú con los cinco sentidos?</h2>
+      <div class="acciones">
+        <Boton cotiza variante="claro" icono="chispa">Cotiza tu evento</Boton>
+        <Boton href={`https://wa.me/${perfil.whatsapp}?text=${encodeURIComponent('Hola Iris, quiero cotizar un evento.')}`} variante="secundario" icono="whatsapp" externo>Escríbeme por WhatsApp</Boton>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cabeza { display: grid; gap: var(--space-8); }
+  .intro { display: grid; gap: var(--space-6); justify-items: start; }
+  .intro :global(.logo-ig) { color: var(--oro); }
+  .servicios { display: grid; gap: 0; margin-top: var(--space-16); border-top: var(--filete); }
+  .servicios li { display: grid; grid-template-columns: 44px 1fr; column-gap: var(--space-4); row-gap: var(--space-2); padding-block: var(--space-8); border-bottom: var(--filete); }
+  .servicios :global(.ico) { color: var(--rojo); grid-row: 1 / span 3; }
+  .num { font-size: 0.875rem; color: var(--muted); font-family: var(--font-sans); letter-spacing: 0.12em; }
+  .servicios h3 { font-size: 1.5rem; line-height: 1.15; }
+  .servicios p { color: var(--muted); grid-column: 2; }
+  .mas { grid-column: 2; justify-self: start; min-height: var(--tap); padding: 0; border: 0; background: none; cursor: pointer; color: var(--rojo); font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
+  .caso { display: grid; gap: var(--space-8); margin-top: var(--space-20); padding: var(--space-10) 0; border-block: var(--filete); }
+  .caso :global(img) { width: 100%; height: auto; object-fit: cover; }
+  .caso-foto :global(img) { aspect-ratio: 3 / 4; }
+  .caso-salon :global(img) { aspect-ratio: 3 / 4; }
+  .caso-texto { display: grid; gap: var(--space-4); align-content: center; }
+  .caso-texto h3 { font-size: 2rem; line-height: 1.1; }
+  blockquote { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; line-height: 1.4; padding-left: var(--space-4); border-left: 2px solid var(--oro); }
+  cite { display: block; margin-top: var(--space-2); font-family: var(--font-sans); font-style: normal; font-size: 0.875rem; color: var(--muted); }
+  .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-10); }
+  .galeria :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  .pasos { display: grid; gap: var(--space-4); margin: var(--space-16) 0 0; padding: 0; list-style: none; counter-reset: none; }
+  .pasos li { display: flex; align-items: center; gap: var(--space-4); font-size: 1.125rem; font-weight: 600; }
+  .pasos .display { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--rojo); color: var(--rojo); font-size: 1.5rem; font-weight: 500; flex: none; }
+  .cta-final { padding-block: var(--space-20); overflow: hidden; }
+  .cta-rejilla { display: grid; gap: var(--space-8); align-items: center; }
+  .cta-final :global(.espiral-final) { color: #FFFBF7; width: 96px; height: 96px; }
+  .cta-final h2 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3rem); line-height: 1.05; text-wrap: balance; max-width: 18ch; }
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+  .cta-final :global(.boton--secundario) { color: #FFFBF7; }
+  @media (max-width: 420px) { .acciones :global(.boton) { white-space: normal; } }
+  @media (min-width: 1024px) {
+    .cabeza { grid-template-columns: 6fr 5fr; align-items: end; gap: var(--space-16); }
+    .servicios { grid-template-columns: repeat(3, 1fr); column-gap: var(--space-8); }
+    .caso { grid-template-columns: 4fr 5fr 3fr; gap: var(--space-10); align-items: center; }
+    .galeria { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
+    .pasos { grid-template-columns: repeat(4, 1fr); }
+    .cta-final { padding-block: var(--space-24); }
+    .cta-rejilla { grid-template-columns: auto 1fr; gap: var(--space-16); }
+    .cta-final :global(.espiral-final) { width: 160px; height: 160px; }
+    .cta-final h2 { font-size: 4.5rem; max-width: 16ch; }
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+import Logo from './Logo.astro';
+import { alianzas } from '../data/alianzas';
+const svgs = import.meta.glob<string>('../assets/logos/*.svg', { eager: true, query: '?url', import: 'default' });
+const urlLogo = (id: string) => svgs[`../assets/logos/${id}.svg`];
+---
+<section id="alianzas" class="seccion alianzas" aria-labelledby="alianzas-titulo">
+  <div class="contenedor">
+    <p class="eyebrow">Marcas y alianzas</p>
+    <h2 id="alianzas-titulo" class="display titulo">Con quienes <em>trabajo</em></h2>
+    <ul role="list" class="logos">
+      {alianzas.map((a) => {
+        const url = urlLogo(a.logo);
+        return (
+          <li data-reveal>
+            <span class="marca">
+              {a.logo === 'ig' ? <Logo variante="ig" tamano={64} /> : url ? <img src={url} alt={a.nombre} loading="lazy" width="160" height="64" /> : <span class="rotulo">{a.nombre}</span>}
+            </span>
+            <span class="rol">{a.logo === 'ig' || !url ? a.rol : `${a.nombre} · ${a.rol}`}</span>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+<style>
+  .alianzas { border-top: var(--filete); }
+  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-12); border-top: var(--filete); border-left: var(--filete); }
+  li { display: grid; grid-template-rows: 88px auto; gap: var(--space-3); justify-items: center; align-content: center; padding: var(--space-6) var(--space-4); border-right: var(--filete); border-bottom: var(--filete); text-align: center; }
+  .marca { display: grid; place-items: center; width: 100%; height: 88px; filter: grayscale(1); opacity: 0.7; transition: opacity var(--dur-fast) var(--ease-silk); }
+  li:hover .marca, li:focus-within .marca { filter: none; opacity: 1; }
+  .marca img { max-width: 150px; max-height: 72px; min-height: 48px; width: auto; height: auto; object-fit: contain; }
+  .rotulo { font-family: var(--font-sans); font-size: 1.125rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; color: var(--tinta); }
+  .rol { font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+  @media (min-width: 768px) { .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

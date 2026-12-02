@@ -1,0 +1,35 @@
+---
+import Espiral from './Espiral.astro';
+import Logo from './Logo.astro';
+import Icono from './Icono.astro';
+import { perfil } from '../data/perfil';
+const anio = new Date().getFullYear();
+---
+<footer class="noche pie">
+  <div class="contenedor rejilla">
+    <Espiral tamano={64} trazo={2} class="espiral" />
+    <p class="frase display">Del Perú al mundo, <em>con sabor y propósito.</em></p>
+    <div class="fila">
+      <Logo />
+      <ul role="list" class="redes">
+        <li><a href={perfil.redes.instagram} target="_blank" rel="noopener" aria-label="Instagram de Iris (otra pestaña)"><Icono nombre="instagram" tamano={22} /></a></li>
+        <li><a href={perfil.redes.threads} target="_blank" rel="noopener" aria-label="Threads de Iris (otra pestaña)"><Icono nombre="threads" tamano={22} /></a></li>
+        <li><a href={perfil.redes.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn de Iris (otra pestaña)"><Icono nombre="linkedin" tamano={22} /></a></li>
+        <li><a href={`https://wa.me/${perfil.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp de Iris (otra pestaña)"><Icono nombre="whatsapp" tamano={22} /></a></li>
+      </ul>
+    </div>
+    <p class="legal">© {anio} Iris Gálvez López · IG Producciones · Santiago de Chile</p>
+  </div>
+</footer>
+<style>
+  .pie { padding-block: var(--space-16) calc(var(--space-16) + 72px + env(safe-area-inset-bottom)); border-top: 1px solid var(--oro); }
+  .rejilla { display: grid; gap: var(--space-8); }
+  .pie :global(.espiral) { color: var(--rojo); }
+  .frase { font-size: clamp(2rem, 1.2rem + 3vw, 3rem); font-style: italic; line-height: 1.1; max-width: 20ch; }
+  .frase em { color: var(--oro); }
+  .fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-8); border-top: 1px solid var(--noche-linea); }
+  .redes { display: flex; gap: var(--space-2); }
+  .redes a { display: grid; place-items: center; width: var(--tap); height: var(--tap); color: var(--oro); }
+  .legal { font-size: 0.875rem; color: var(--noche-muted); }
+  @media (min-width: 1024px) { .pie { padding-bottom: var(--space-16); } }
+</style>

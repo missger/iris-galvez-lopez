@@ -1,6 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
+import Encabezado from '../components/Encabezado.astro';
+import Hero from '../components/Hero.astro';
+import Credenciales from '../components/Credenciales.astro';
+import FrenteCamara from '../components/FrenteCamara.astro';
+import Mesa from '../components/Mesa.astro';
+import Bienestar from '../components/Bienestar.astro';
+import Eventos from '../components/Eventos.astro';
+import Alianzas from '../components/Alianzas.astro';
+import Instagram from '../components/Instagram.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
 ---
 <Base titulo="Iris Gálvez López | Eventos, Gastronomía, Viajes y Bienestar" descripcion="Animadora, psicóloga y embajadora de Marca Perú en Chile. Con IG Producciones creo eventos que unen gastronomía peruana, cultura y bienestar.">
-  <main id="contenido"></main>
+  <Encabezado />
+  <main id="contenido">
+    <Hero />
+    <Credenciales />
+    <FrenteCamara />
+    <Mesa />
+    <Bienestar />
+    <Eventos />
+    <Alianzas />
+    <Instagram />
+    <Contacto />
+  </main>
+  <Pie />
 </Base>

@@ -1,0 +1,44 @@
+---
+import Foto from './Foto.astro';
+import Boton from './Boton.astro';
+import { perfil } from '../data/perfil';
+const fotos = [
+  { id: 'chiclayo-catedral', alt: 'Iris frente a la catedral de Chiclayo de noche' },
+  { id: 'embajada-grupo', alt: 'Iris con invitados en la Residencia del Embajador del Perú en Chile' },
+  { id: 'santiago', alt: 'Iris en la gala de The World’s 50 Best Vineyards en Santiago' },
+  { id: 'tv-2', alt: 'Iris grabando con micrófono en un parque de Santiago' },
+  { id: 'lamar-grupo', alt: 'Grupo de amigos en La Mar Cebichería' },
+  { id: 'retrato-escritorio', alt: 'Iris trabajando en su escritorio con blazer blanco' },
+];
+---
+<section id="instagram" class="seccion instagram" aria-labelledby="ig-titulo">
+  <div class="contenedor">
+    <div class="cabeza">
+      <div>
+        <p class="eyebrow">@irisgalvezlopez</p>
+        <h2 id="ig-titulo" class="display titulo">117 mil personas <em>viajan conmigo</em></h2>
+      </div>
+      <div class="acciones">
+        <Boton href={perfil.redes.instagram} icono="instagram" externo>Sígueme en Instagram</Boton>
+        <Boton href={perfil.redes.threads} variante="secundario" icono="threads" externo>Threads</Boton>
+      </div>
+    </div>
+    <ul role="list" class="grilla">
+      {fotos.map((f) => (
+        <li><a href={perfil.redes.instagram} target="_blank" rel="noopener" aria-label={`${f.alt} (abre Instagram en otra pestaña)`}><Foto id={f.id} alt="" sizes="(min-width: 1024px) 16vw, 33vw" widths={[240, 360, 480]} /></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .cabeza { display: grid; gap: var(--space-6); }
+  .acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .grilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-1); margin-top: var(--space-10); }
+  .grilla a { display: block; overflow: hidden; }
+  .grilla :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; transition: transform var(--dur) var(--ease-silk); }
+  .grilla a:hover :global(img) { transform: scale(1.04); }
+  @media (min-width: 1024px) {
+    .cabeza { grid-template-columns: 1fr auto; align-items: end; }
+    .grilla { grid-template-columns: repeat(6, 1fr); gap: var(--space-2); }
+  }
+</style>

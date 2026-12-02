@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
-const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true });
+const fotos = import.meta.glob<{ default: ImageMetadata }>(['../assets/fotos/*.jpg', '../assets/reels/*.jpg'], { eager: true });
 
 interface Props {
   id: string;
@@ -13,7 +13,7 @@ interface Props {
   class?: string;
 }
 const { id, alt, sizes, widths = [320, 480, 640, 800, 960, 1280], prioridad = false, class: cls } = Astro.props;
-const src = fotos[`../assets/fotos/${id}.jpg`]?.default;
+const src = (fotos[`../assets/fotos/${id}.jpg`] ?? fotos[`../assets/reels/${id}.jpg`])?.default;
 if (!src) throw new Error(`Foto inexistente: ${id}`);
 const anchos = widths.filter((w) => w <= src.width);
 if (anchos.length === 0) anchos.push(src.width);

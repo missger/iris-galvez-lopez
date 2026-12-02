@@ -1,0 +1,37 @@
+---
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+interface Props { reel: { id: string; titulo: string; url: string; portada: string } }
+const { reel } = Astro.props;
+---
+<figure class="reel">
+  <div class="reel-pantalla">
+    <Foto id={reel.portada} alt="" sizes="(min-width: 1024px) 240px, 62vw" widths={[240, 360]} class="portada" />
+    <button type="button" class="play" data-reel={reel.url} data-titulo={reel.titulo} aria-label={`Reproducir: ${reel.titulo}`}>
+      <Icono nombre="play" tamano={28} />
+    </button>
+  </div>
+  <figcaption>
+    <span class="titulo-reel">{reel.titulo}</span>
+    <a href={reel.url} target="_blank" rel="noopener" class="ver">Ver en Instagram<span class="sr-only"> (se abre en otra pestaña)</span></a>
+  </figcaption>
+</figure>
+<style>
+  .reel { display: grid; gap: var(--space-3); }
+  .reel-pantalla {
+    position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: #000;
+    border: 1px solid var(--oro); padding: 6px;
+  }
+  .reel-pantalla :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .reel-pantalla :global(iframe) { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border: 0; background: #000; }
+  .play {
+    position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 999px; border: 1px solid var(--oro);
+    display: grid; place-items: center; cursor: pointer;
+    background: color-mix(in srgb, var(--carbon) 70%, transparent); color: var(--noche-fg);
+    transition: transform var(--dur-fast) var(--ease-silk);
+  }
+  .play:hover { transform: scale(1.06); }
+  figcaption { display: grid; gap: var(--space-1); font-size: 0.875rem; }
+  .titulo-reel { color: var(--noche-fg); font-weight: 600; }
+  .ver { color: var(--oro); display: inline-flex; align-items: center; min-height: var(--tap); width: fit-content; }
+</style>

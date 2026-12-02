@@ -1,0 +1,67 @@
+---
+import Foto from './Foto.astro';
+import Boton from './Boton.astro';
+import ReelTarjeta from './ReelTarjeta.astro';
+import { perfil } from '../data/perfil';
+import { reels } from '../data/medios';
+---
+<section id="camara" class="noche seccion" aria-labelledby="camara-titulo">
+  <div class="contenedor">
+    <div class="cabeza">
+      <div>
+        <p class="eyebrow">Frente a cámara</p>
+        <h2 id="camara-titulo" class="display titulo">Mi lugar favorito: <em>frente a la cámara</em></h2>
+      </div>
+      <p class="bajada">Conduje <em>Viva América</em> en TV+, un programa multicultural latinoamericano de viajes y gastronomía, y colaboro con Panamericana TV desde Chile. Animo galas, aniversarios y premiaciones con la misma energía que pongo frente al lente.</p>
+    </div>
+    <div class="rejilla">
+      <figure class="set" data-reveal>
+        <Foto id="tv-1" alt="Iris con micrófono mientras un camarógrafo la graba para Panamericana TV en Santiago" sizes="(min-width: 1024px) 36vw, 100vw" />
+        <figcaption>Grabación para Panamericana TV en Chile.</figcaption>
+      </figure>
+      <ul role="list" class="reels" aria-label="Reels destacados">
+        {reels.map((r) => <li><ReelTarjeta reel={r} /></li>)}
+      </ul>
+    </div>
+    <div class="pie-seccion">
+      <ul role="list" class="tv">
+        {perfil.tv.map((t) => <li><span class="display">{t.programa}</span><span>{t.detalle}</span></li>)}
+      </ul>
+      <div class="cta">
+        <p>Disponible para conducción, animación de eventos y colaboraciones con marcas.</p>
+        <Boton cotiza tipo="animacion" icono="microfono">Invítame a tu programa o evento</Boton>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/reels';
+</script>
+<style>
+  #camara { border-top: 1px solid var(--oro); }
+  .cabeza { display: grid; gap: var(--space-6); margin-bottom: var(--space-12); }
+  .bajada em { font-style: italic; color: var(--noche-fg); }
+  .rejilla { display: grid; gap: var(--space-10); }
+  .set :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .set figcaption { font-size: 0.875rem; color: var(--noche-muted); margin-top: var(--space-3); }
+  ul.reels {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: var(--space-4);
+    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-2);
+    margin-inline: calc(-1 * var(--page-inset)); padding-inline: var(--page-inset); scrollbar-width: thin;
+  }
+  .reels li { scroll-snap-align: start; }
+  .pie-seccion { display: grid; gap: var(--space-10); margin-top: var(--space-16); padding-top: var(--space-10); border-top: 1px solid var(--noche-linea); }
+  .tv { display: grid; gap: var(--space-6); }
+  .tv li { display: grid; gap: var(--space-1); color: var(--noche-muted); }
+  .tv .display { font-size: 1.5rem; color: var(--oro); }
+  .cta { display: grid; gap: var(--space-4); justify-items: start; }
+  .cta p { font-size: 1.125rem; }
+  @media (max-width: 420px) { .cta :global(.boton) { white-space: normal; text-align: left; } }
+  @media (min-width: 1024px) {
+    .cabeza { grid-template-columns: 1fr 1fr; align-items: end; gap: var(--space-16); }
+    .rejilla { grid-template-columns: 4fr 7fr; align-items: start; gap: var(--space-12); }
+    ul.reels { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); overflow: visible; margin-inline: 0; padding-inline: 0; }
+    .pie-seccion { grid-template-columns: 1fr 1fr; align-items: end; }
+    .tv { grid-template-columns: 1fr 1fr; }
+  }
+</style>
