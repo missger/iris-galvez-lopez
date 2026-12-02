@@ -68,7 +68,7 @@ const css = `@keyframes viaje-avion { ${marcos.join(' ')} } @keyframes viaje-gir
           <path d={ruta} class="ruta" mask="url(#m-ruta)" />
         </svg>
         <div class="avion-pista" aria-hidden="true">
-          <span class="avion"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M22 12 13.5 9.5 9 2.5H6.8l2.2 7.3-4.8-.3L2.6 7H1l1 5-1 5h1.6l1.6-2.5 4.8-.3-2.2 7.3H9l4.5-7z" fill="currentColor" /></svg></span>
+          <span class="avion"><svg class="avion-svg" viewBox="0 0 24 24" width="28" height="28"><path d="M22 12 13.5 9.5 9 2.5H6.8l2.2 7.3-4.8-.3L2.6 7H1l1 5-1 5h1.6l1.6-2.5 4.8-.3-2.2 7.3H9l4.5-7z" fill="currentColor" /></svg></span>
         </div>
         {destinos.map((d, i) => (
           <button type="button" class={`punto p${i}`} style={`left:${d.x}%;top:${d.y}%`} data-parada={i} aria-label={`Ir a ${d.nombre}, ${d.pais}`}>
@@ -98,7 +98,7 @@ const css = `@keyframes viaje-avion { ${marcos.join(' ')} } @keyframes viaje-gir
 </script>
 <style>
   .viaje { position: relative; background: var(--carbon); color: var(--noche-fg); }
-  .escenario { position: relative; overflow: hidden; isolation: isolate; }
+  .escenario { position: relative; overflow: clip; isolation: isolate; }
   .fondos { position: absolute; inset: 0; z-index: -1; }
   .fondo { position: absolute; inset: 0; }
   .fondo :global(img) { width: 100%; height: 100%; object-fit: cover; }
@@ -116,10 +116,13 @@ const css = `@keyframes viaje-avion { ${marcos.join(' ')} } @keyframes viaje-gir
   .ruta { fill: none; stroke: var(--oro); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
   .cortina-ruta { transform-box: view-box; transform-origin: 0 0; }
   .avion-pista { position: absolute; inset: 0; pointer-events: none; transform: translate(71%, 82.7%); }
-  .avion { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; color: var(--noche-fg); filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.5)); display: grid; place-items: center; transform: rotate(60deg); }
+  .avion { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; color: var(--noche-fg); display: grid; place-items: center; transform: rotate(60deg); }
+  /* de vuelta (scroll hacia arriba) el avión gira y vuela de frente, nunca en reversa */
+  .avion-svg { transition: transform 0.35s var(--ease-silk); }
+  .de-vuelta .avion-svg { transform: rotate(180deg); }
   .punto { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: inherit; }
   .aro { width: 12px; height: 12px; border-radius: 999px; background: var(--rojo); box-shadow: 0 0 0 3px var(--noche-fg); }
-  .etiqueta { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 1px 4px rgb(0 0 0 / 0.6); }
+  .etiqueta { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   .p0 .etiqueta, .p1 .etiqueta { right: auto; left: 40px; }
 
   .paradas { grid-area: paradas; display: grid; gap: var(--space-8); align-content: end; }
@@ -140,7 +143,8 @@ const css = `@keyframes viaje-avion { ${marcos.join(' ')} } @keyframes viaje-gir
   /* Escena con scroll: solo donde hay scroll-driven animations y se acepta movimiento */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .viaje { height: 360svh; view-timeline-name: --viaje; }
+      .viaje { height: 240svh; view-timeline-name: --viaje; }
+      @media (min-width: 1024px) { .viaje { height: 300svh; } }
       .escenario { position: sticky; top: 0; height: 100svh; }
       .lienzo { height: 100%; padding-block: calc(var(--space-16) + 40px) calc(var(--space-6) + 96px + env(safe-area-inset-bottom)); grid-template-rows: auto 1fr auto; }
       @media (min-width: 1024px) { .lienzo { padding-bottom: var(--space-10); } }

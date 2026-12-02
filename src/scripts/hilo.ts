@@ -14,7 +14,7 @@ function activar() {
   io = new IntersectionObserver((entradas) => {
     for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('is-tirado'); io?.unobserve(e.target); }
   }, { rootMargin: '0px 0px -25% 0px' });
-  document.querySelectorAll('[data-hilo-tramo], [data-mapa], [data-hilo-cierre]').forEach((el) => io!.observe(el));
+  document.querySelectorAll('[data-hilo-cierre]').forEach((el) => io!.observe(el));
 }
 document.addEventListener('astro:page-load', activar);
 document.addEventListener('astro:before-swap', () => io?.disconnect());

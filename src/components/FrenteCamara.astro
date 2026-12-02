@@ -1,5 +1,4 @@
 ---
-import Tramo from './Tramo.astro';
 import Foto from './Foto.astro';
 import Boton from './Boton.astro';
 import ReelTarjeta from './ReelTarjeta.astro';
@@ -7,7 +6,6 @@ import { perfil } from '../data/perfil';
 import { reels } from '../data/medios';
 ---
 <section id="camara" class="noche seccion" aria-labelledby="camara-titulo">
-  <Tramo />
   <div class="contenedor">
     <div class="cabeza">
       <div>
@@ -48,7 +46,7 @@ import { reels } from '../data/medios';
   .set figcaption { font-size: 0.875rem; color: var(--noche-muted); margin-top: var(--space-3); }
   ul.reels {
     display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: var(--space-4);
-    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--space-2);
+    overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; padding-bottom: var(--space-2);
     margin-inline: calc(-1 * var(--page-inset)); padding-inline: var(--page-inset); scrollbar-width: thin;
   }
   .reels li { scroll-snap-align: start; }

@@ -37,7 +37,7 @@ const items: { id: string; label: string; icono: NombreIcono }[] = [
 <style>
   .barra-app {
     position: fixed; inset: auto 0 0 0; z-index: 60;
-    background: color-mix(in srgb, var(--papel) 95%, transparent); backdrop-filter: blur(12px);
+    background: var(--papel);
     border-top: var(--filete); padding-bottom: env(safe-area-inset-bottom);
   }
   ul.barra-app, .barra-app ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; max-width: 560px; margin: 0 auto; padding: 0 max(4px, env(safe-area-inset-left)); }

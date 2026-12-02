@@ -18,4 +18,15 @@ function activar() {
     });
   });
 }
-document.addEventListener('astro:page-load', activar);
+// Dirección del viaje: al subir, el avión se da vuelta (clase .de-vuelta) en vez de retroceder de cola.
+let ultimoY = 0, pendiente = false;
+function direccion() {
+  if (pendiente) return; pendiente = true;
+  requestAnimationFrame(() => {
+    pendiente = false;
+    const y = scrollY; const sec = document.querySelector<HTMLElement>('[data-viaje]');
+    if (sec && Math.abs(y - ultimoY) > 4) { sec.classList.toggle('de-vuelta', y < ultimoY); ultimoY = y; }
+  });
+}
+addEventListener('scroll', direccion, { passive: true });
+document.addEventListener('astro:page-load', () => { ultimoY = scrollY; activar(); });
