@@ -25,9 +25,9 @@ if (anchos.length === 0) anchos.push(src.width);
   fallbackFormat="jpg"
   widths={anchos}
   sizes={sizes}
-  quality={prioridad ? 60 : 50}
+  quality={prioridad ? 50 : 50}
   loading={prioridad ? 'eager' : 'lazy'}
   fetchpriority={prioridad ? 'high' : 'auto'}
-  decoding={prioridad ? 'sync' : 'async'}
+  decoding="async"
   class={cls}
 />
