@@ -40,10 +40,10 @@ import { reels } from '../data/medios';
   import '../scripts/reels';
 </script>
 <style>
-  #camara { border-top: 1px solid var(--oro); }
+  #camara { border-top: 1px solid var(--oro); overflow-x: clip; }
   .cabeza { display: grid; gap: var(--space-6); margin-bottom: var(--space-12); }
   .bajada em { font-style: italic; color: var(--noche-fg); }
-  .rejilla { display: grid; gap: var(--space-10); }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
   .set :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
   .set figcaption { font-size: 0.875rem; color: var(--noche-muted); margin-top: var(--space-3); }
   ul.reels {

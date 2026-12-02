@@ -18,11 +18,11 @@ const anio = new Date().getFullYear();
         <li><a href={`https://wa.me/${perfil.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp de Iris (otra pestaña)"><Icono nombre="whatsapp" tamano={22} /></a></li>
       </ul>
     </div>
-    <p class="legal">© {anio} Iris Gálvez López · IG Producciones · Santiago de Chile</p>
+    <p class="legal">© {anio} Iris Gálvez López · IG Producciones · Santiago de Chile<br />Propuesta de diseño · por GerLabs</p>
   </div>
 </footer>
 <style>
-  .pie { padding-block: var(--space-16) calc(var(--space-16) + 72px + env(safe-area-inset-bottom)); border-top: 1px solid var(--oro); }
+  .pie { padding-block: var(--space-16); border-top: 1px solid var(--oro); }
   .rejilla { display: grid; gap: var(--space-8); }
   .pie :global(.espiral) { color: var(--rojo); }
   .frase { font-size: clamp(2rem, 1.2rem + 3vw, 3rem); font-style: italic; line-height: 1.1; max-width: 20ch; }
@@ -31,5 +31,5 @@ const anio = new Date().getFullYear();
   .redes { display: flex; gap: var(--space-2); }
   .redes a { display: grid; place-items: center; width: var(--tap); height: var(--tap); color: var(--oro); }
   .legal { font-size: 0.875rem; color: var(--noche-muted); }
-  @media (min-width: 1024px) { .pie { padding-bottom: var(--space-16); } }
+
 </style>

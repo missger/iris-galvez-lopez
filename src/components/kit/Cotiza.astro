@@ -1,0 +1,157 @@
+---
+/* "Crea tu evento": hoja modal de 3 pasos (tipo → fecha e invitados → nombre, empresa y mensaje) que termina
+   en WhatsApp o en correo con el mensaje armado (lib/cotiza). La abre cualquier [data-abrir-cotiza];
+   data-tipo preselecciona el paso 1 y lleva directo al paso 2. */
+import Icono from '../Icono.astro';
+import { servicios } from '../../data/servicios';
+import { perfil } from '../../data/perfil';
+import { enlaceWhatsApp, enlaceCorreo } from '../../lib/cotiza';
+const tipos = [...servicios.map((s) => ({ id: s.id, txt: s.corto })), { id: 'otro', txt: 'Otro' }];
+const vacia = { tipo: null, fecha: '', invitados: '', nombre: '', empresa: '', mensaje: '' };
+---
+<dialog class="cotiza" data-cotiza data-numero={perfil.whatsapp} data-correo={perfil.correos.eventos} aria-labelledby="cotiza-titulo">
+  <form method="dialog" class="hoja" data-cotiza-form>
+    <header>
+      <div>
+        <h2 id="cotiza-titulo" class="display">Crea tu evento</h2>
+        <p class="muted">Tres preguntas y te respondo personalmente.</p>
+      </div>
+      <button type="submit" class="cerrar" value="cerrar" aria-label="Cerrar"><Icono nombre="cerrar" /></button>
+    </header>
+    <p class="progreso" aria-live="polite"><span data-paso-texto>Paso 1 de 3</span><span class="barra"><span data-paso-barra></span></span></p>
+
+    <fieldset data-paso="1">
+      <legend>¿Qué quieres crear?</legend>
+      <div class="tipos">
+        {tipos.map((t) => <label class="tipo"><input type="radio" name="tipo" value={t.id} /><span>{t.txt}</span></label>)}
+      </div>
+    </fieldset>
+    <fieldset data-paso="2" hidden>
+      <legend>¿Para cuándo y para cuántas personas?</legend>
+      <label for="c-fecha">Fecha estimada</label>
+      <input id="c-fecha" name="fecha" type="text" autocomplete="off" placeholder="Ej.: marzo 2027" maxlength="60" />
+      <label for="c-invitados">N.º de invitados</label>
+      <input id="c-invitados" name="invitados" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 120" maxlength="20" />
+    </fieldset>
+    <fieldset data-paso="3" hidden>
+      <legend>¿Quién organiza?</legend>
+      <label for="c-nombre">Tu nombre</label>
+      <input id="c-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" />
+      <label for="c-empresa">Empresa (opcional)</label>
+      <input id="c-empresa" name="empresa" type="text" autocomplete="organization" maxlength="80" />
+      <label for="c-mensaje">Cuéntame algo más (opcional)</label>
+      <textarea id="c-mensaje" name="mensaje" rows="3" maxlength="400"></textarea>
+    </fieldset>
+
+    <footer>
+      <button type="button" class="b b--linea" data-atras hidden>Atrás</button>
+      <button type="button" class="b" data-siguiente>Siguiente<Icono nombre="flecha" tamano={20} /></button>
+      <a class="b enviar" data-enviar hidden target="_blank" rel="noopener" href={enlaceWhatsApp(vacia, perfil.whatsapp)}>
+        <Icono nombre="whatsapp" tamano={20} />Enviar por WhatsApp<span class="sr-only"> (se abre en otra pestaña)</span>
+      </a>
+      <a class="b b--linea" data-enviar-correo hidden href={enlaceCorreo(vacia, perfil.correos.eventos)}>
+        <Icono nombre="correo" tamano={20} />Enviar por correo
+      </a>
+    </footer>
+    <p class="nota muted">El mensaje se abre listo en tu WhatsApp o tu correo; no se guarda nada en este sitio.</p>
+  </form>
+</dialog>
+
+<script>
+  import { enlaceWhatsApp, enlaceCorreo, type Solicitud } from '../../lib/cotiza';
+  import type { TipoEvento } from '../../data/servicios';
+
+  function iniciar() {
+    const d = document.querySelector<HTMLDialogElement>('[data-cotiza]');
+    if (!d) return;
+    const form = d.querySelector<HTMLFormElement>('[data-cotiza-form]')!;
+    const pasos = [...d.querySelectorAll<HTMLFieldSetElement>('[data-paso]')];
+    const atras = d.querySelector<HTMLButtonElement>('[data-atras]')!;
+    const sig = d.querySelector<HTMLButtonElement>('[data-siguiente]')!;
+    const wa = d.querySelector<HTMLAnchorElement>('[data-enviar]')!;
+    const mail = d.querySelector<HTMLAnchorElement>('[data-enviar-correo]')!;
+    let paso = 0;
+    let origen: HTMLElement | null = null;
+
+    const datos = (): Solicitud => {
+      const f = new FormData(form);
+      const s = (k: string) => String(f.get(k) ?? '');
+      return { tipo: (f.get('tipo') as TipoEvento | null) ?? null, fecha: s('fecha'), invitados: s('invitados'), nombre: s('nombre'), empresa: s('empresa'), mensaje: s('mensaje') };
+    };
+    const actualizar = () => { wa.href = enlaceWhatsApp(datos(), d.dataset.numero!); mail.href = enlaceCorreo(datos(), d.dataset.correo!); };
+    const ir = (n: number, enfocar = true) => {
+      paso = n;
+      pasos.forEach((p, i) => (p.hidden = i !== n));
+      const ultimo = n === pasos.length - 1;
+      atras.hidden = n === 0; sig.hidden = ultimo; wa.hidden = !ultimo; mail.hidden = !ultimo;
+      d.querySelector('[data-paso-texto]')!.textContent = `Paso ${n + 1} de ${pasos.length}`;
+      d.querySelector<HTMLElement>('[data-paso-barra]')!.style.transform = `scaleX(${(n + 1) / pasos.length})`;
+      actualizar();
+      if (enfocar) (pasos[n].querySelector<HTMLInputElement>('input:checked') ?? pasos[n].querySelector<HTMLInputElement>('input, textarea'))?.focus();
+    };
+
+    sig.onclick = () => ir(Math.min(paso + 1, pasos.length - 1));
+    atras.onclick = () => ir(Math.max(paso - 1, 0));
+    form.oninput = actualizar;
+    // Con el dedo o el mouse, elegir el tipo avanza solo; con teclado las flechas recorren los tipos y Enter avanza.
+    let conPuntero = false;
+    form.onpointerdown = (e) => { conPuntero = !!(e.target as HTMLElement).closest('.tipo'); };
+    form.onchange = (e) => {
+      if ((e.target as HTMLInputElement).name === 'tipo' && paso === 0 && conPuntero) setTimeout(() => ir(1), 180);
+      conPuntero = false;
+    };
+    form.onkeydown = (e) => {
+      const el = e.target as HTMLElement;
+      if (e.key === 'Enter' && el.tagName === 'INPUT') { e.preventDefault(); if (paso < pasos.length - 1) ir(paso + 1); else wa.click(); }
+    };
+    wa.onclick = () => { actualizar(); setTimeout(() => d.close(), 300); };
+    mail.onclick = () => { actualizar(); setTimeout(() => d.close(), 300); };
+    d.onclose = () => origen?.focus();
+
+    document.querySelectorAll<HTMLElement>('[data-abrir-cotiza]').forEach((b) => (b.onclick = () => {
+      origen = b;
+      const tipo = b.dataset.tipo;
+      form.querySelectorAll<HTMLInputElement>('[name="tipo"]').forEach((r) => (r.checked = r.value === tipo));
+      d.showModal();
+      if (tipo) ir(1); else { ir(0, false); pasos[0].querySelector<HTMLInputElement>('input')?.focus(); }
+    }));
+    d.onclick = (e) => { if (e.target === d) d.close(); };
+  }
+  document.addEventListener('astro:page-load', iniciar);
+</script>
+
+<style>
+  .cotiza {
+    padding: 0; border: 0; max-width: none; max-height: none; width: 100%; margin: auto 0 0; color: var(--tinta);
+    background: var(--papel); border-top: 3px solid var(--rojo);
+  }
+  .cotiza::backdrop { background: rgb(20 16 16 / 0.62); backdrop-filter: blur(4px); }
+  @media (min-width: 640px) { .cotiza { width: min(580px, 92vw); margin: auto; } }
+  .hoja { display: grid; gap: var(--space-5); padding: var(--space-6) var(--page-inset) calc(var(--space-6) + env(safe-area-inset-bottom)); max-height: 92svh; overflow: auto; }
+  header { display: flex; justify-content: space-between; gap: var(--space-4); align-items: start; }
+  h2 { font-size: 2rem; line-height: 1.05; }
+  .muted { color: var(--muted); }
+  .cerrar { display: grid; place-items: center; width: var(--tap); height: var(--tap); flex: none; border: var(--filete); border-radius: var(--radius-control); background: transparent; cursor: pointer; }
+  .progreso { display: grid; gap: var(--space-2); font-size: 0.875rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+  .barra { display: block; height: 2px; background: var(--linea); }
+  .barra span { display: block; height: 100%; background: var(--rojo); transform-origin: left; transform: scaleX(0.33); transition: transform 300ms var(--ease-silk); }
+  fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); min-width: 0; }
+  fieldset[hidden] { display: none; }
+  legend { font-family: var(--font-display); font-weight: 500; font-size: 1.5rem; margin-bottom: var(--space-3); padding: 0; }
+  fieldset > label { font-size: 0.875rem; color: var(--muted); margin-top: var(--space-2); }
+  .tipos { display: grid; gap: var(--space-2); }
+  @media (min-width: 420px) { .tipos { grid-template-columns: 1fr 1fr; } }
+  .tipo { position: relative; display: flex; align-items: center; min-height: var(--tap-lg); padding: var(--space-3) var(--space-4); border: var(--filete); border-radius: var(--radius-control); cursor: pointer; font-weight: 600; background: #fff; }
+  .tipo input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .tipo:has(input:checked) { border-color: var(--rojo); box-shadow: inset 0 0 0 1px var(--rojo); color: var(--rojo); }
+  .tipo:has(input:focus-visible) { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  input[type='text'], textarea { width: 100%; min-height: var(--tap-lg); padding: var(--space-3) var(--space-4); border: 1px solid var(--linea); border-radius: var(--radius-control); background: #fff; font: inherit; font-size: 1rem; color: inherit; }
+  textarea { resize: vertical; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid var(--tinta); outline-offset: 1px; }
+  footer { display: flex; gap: var(--space-3); justify-content: flex-end; flex-wrap: wrap; }
+  .b { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap); padding: var(--space-3) var(--space-5); border: 0; border-radius: var(--radius-control); background: var(--rojo); color: #FFFBF7; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .b[hidden] { display: none; }
+  .b--linea { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); }
+  .enviar:hover, .b:not(.b--linea):hover { background: var(--rojo-hover); }
+  .nota { font-size: 0.875rem; }
+</style>

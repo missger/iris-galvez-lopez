@@ -1,0 +1,52 @@
+---
+/* Kit app Iris: barra inferior (móvil y tablet) Inicio · Cámara · [Crea tu evento] · Bienestar · Contacto,
+   hoja "Crea tu evento" y aviso de instalación. La franja de propuesta va al pie de la barra. */
+import Icono, { type NombreIcono } from '../Icono.astro';
+import Cotiza from './Cotiza.astro';
+import InstalarApp from './InstalarApp.astro';
+import { ruta } from '../../lib/ruta';
+const items: { id: string; label: string; icono: NombreIcono }[] = [
+  { id: 'inicio', label: 'Inicio', icono: 'inicio' },
+  { id: 'camara', label: 'Cámara', icono: 'camara' },
+  { id: 'bienestar', label: 'Bienestar', icono: 'hoja' },
+  { id: 'contacto', label: 'Contacto', icono: 'correo' },
+];
+---
+<nav class="barra-app" aria-label="Navegación de la app">
+  <ul role="list">
+    {items.slice(0, 2).map((i) => <li><a href={ruta(`/#${i.id}`)}><Icono nombre={i.icono} tamano={22} /><span>{i.label}</span></a></li>)}
+    <li class="centro"><button type="button" class="accion" data-abrir-cotiza aria-haspopup="dialog"><Icono nombre="chispa" tamano={22} /><span>Crea tu evento</span></button></li>
+    {items.slice(2).map((i) => <li><a href={ruta(`/#${i.id}`)}><Icono nombre={i.icono} tamano={22} /><span>{i.label}</span></a></li>)}
+  </ul>
+  <p class="franja">Propuesta de diseño · por GerLabs</p>
+</nav>
+<Cotiza />
+<InstalarApp />
+
+<style>
+  .barra-app {
+    position: fixed; inset: auto 0 0 0; z-index: 60;
+    background: color-mix(in srgb, var(--papel) 95%, transparent); backdrop-filter: blur(12px);
+    border-top: var(--filete); padding-bottom: env(safe-area-inset-bottom);
+  }
+  ul.barra-app, .barra-app ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; max-width: 560px; margin: 0 auto; padding: 0 max(4px, env(safe-area-inset-left)); }
+  li { display: flex; justify-content: center; }
+  li > a {
+    display: grid; justify-items: center; gap: 2px; min-height: 56px; width: 100%; padding: 8px 2px 4px;
+    text-decoration: none; color: var(--muted); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.02em;
+  }
+  li > a:hover { color: var(--tinta); }
+  .accion {
+    display: grid; justify-items: center; align-content: center; gap: 2px;
+    width: 76px; min-height: 64px; margin-top: -18px; padding: 6px 4px; border: 0; border-radius: var(--radius-control); cursor: pointer;
+    background: var(--rojo); color: #FFFBF7; font-size: 0.75rem; font-weight: 600; line-height: 1.1; text-align: center;
+    box-shadow: 0 0 0 4px var(--papel), 0 6px 16px rgb(203 0 28 / 0.28);
+  }
+  @media (prefers-reduced-motion: no-preference) { .accion { transition: transform 150ms var(--ease-silk); } .accion:active { transform: scale(0.96); } }
+  .franja { text-align: center; font-size: 0.75rem; letter-spacing: 0.06em; color: var(--muted); padding: 2px 0 4px; }
+  :global(body) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  @media (min-width: 1024px) {
+    .barra-app { display: none; }
+    :global(body) { padding-bottom: 0; }
+  }
+</style>
