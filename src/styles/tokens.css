@@ -1,0 +1,45 @@
+/* Tokens Iris Gálvez López — "una noche de gala peruana en Santiago". Estados del sistema: .styleseed/palette.css.
+   Decisiones D-001..D-004: controles 36/44/52 · texto 14/16/18/20/24/32/48/72 · radios 0/2/999 · espaciado múltiplos de 4. */
+@import "../../.styleseed/palette.css";
+@font-face {
+  font-family: 'Bodoni Moda'; font-style: normal; font-display: swap; font-weight: 400 900;
+  src: url('../fonts/bodoni-moda-latin-opsz.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Bodoni Moda'; font-style: italic; font-display: swap; font-weight: 400 900;
+  src: url('../fonts/bodoni-moda-latin-opsz-italic.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+:root {
+  --marfil: #FCF1E7;     /* fondo: mantel */
+  --papel: #FFFCF9;      /* tarjetas */
+  --tinta: #0E0A07;      /* texto (18,9:1 sobre marfil) */
+  --muted: #554E49;      /* texto secundario (7,4:1 sobre marfil) */
+  --linea: #C6B8AA;
+  --rojo: #CB001C;       /* acción · Perú (5,6:1 con blanco) */
+  --rojo-hover: #A30014;
+  --carbon: #141010;     /* escenas de noche: alfombra roja */
+  --carbon-2: #211B1A;   /* tarjetas sobre carbón */
+  --noche-fg: #FFFBF7;
+  --noche-muted: #C9BDB3; /* 10,6:1 sobre carbón */
+  --noche-linea: #3A302D;
+  --oro: #C9A55C;        /* dorado de salón: solo filetes, iconos y texto ≥24px sobre carbón (8,0:1) */
+
+  --ss-background: var(--marfil); --ss-surface: var(--papel); --ss-foreground: var(--tinta);
+  --ss-muted-foreground: var(--muted); --ss-border: var(--linea);
+  --ss-primary: var(--rojo); --ss-primary-foreground: #FFFBF7; --ss-focus: var(--tinta);
+
+  --font-display: 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px;
+  --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px; --space-32: 128px;
+  --tap-sm: 36px; --tap: 44px; --tap-lg: 52px;
+  --radius-control: 2px; --radius-card: 0; --radius-pill: 999px;
+  --page-inset: 20px; --content-max: 1200px; --measure: 60ch;
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1); --dur: 800ms; --dur-fast: 220ms;
+  --filete: 1px solid var(--linea);
+}
+@media (min-width: 768px) { :root { --page-inset: 40px; } }
+@media (min-width: 1280px) { :root { --page-inset: 56px; } }

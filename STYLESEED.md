@@ -1,0 +1,28 @@
+# StyleSeed — Design Lock
+<!-- Selections persist here. This file cannot waive StyleSeed core invariants. -->
+- App domain: booking
+- Surface: website
+- Surface adapter: product-ui
+- Page type: landing
+- Output grammar: expressive-marketing
+- Grammar path: built-in:engine/RULESETS.md
+- Grammar fallback: editorial-reading
+- Reference confidence: n/a
+- Brand recipe: expressive-brand
+- Palette recipe: editorial-ink
+- Key color: #D91023
+- Palette character: vivid
+- Palette mode: light
+- Palette harmony: tonal
+- Surface temperature: warm
+- Aesthetic profile: editorial
+- Skin: custom
+- Primary action: #D91023
+- Font: Bodoni Moda (títulos, gala/alfombra roja) + Instrument Sans (cuerpo y botones)
+- Radius: sharp
+- Elevation: light=tonal grouping + hairline · dark=tonal ramp + hairline (escenas de noche: Frente a cámara, CTA final)
+- Density: comfortable
+- Motion: Silk standard
+- Imagery/data role: fotos reales de Iris a sangre (galas, escenario, embajada, chefs, viajes); credenciales literales de LinkedIn/IG; sin fotos de stock
+- Signature move: "el hilo rojo": una espiral roja (eco de Marca Perú) gira como carrete con el scroll y suelta un hilo que baja por el sitio uniendo sus cuatro mundos, de Lima a Santiago
+- Locked: 2026-12-02

@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "engineVersion": "5.0.0",
+  "engineRevision": "sha256:40b9663dcb985e8a4d42ce4c10a5ef5fb881193960bdc536078c3dbbeb9bbdea",
+  "generatedAt": "2026-12-02T12:23:05.667Z",
+  "selection": {
+    "agent": "claude",
+    "grammar": "expressive-marketing",
+    "grammarSource": "built-in:expressive-marketing",
+    "referenceContract": null,
+    "fallback": "editorial-reading",
+    "adapter": "product-ui",
+    "domain": "booking",
+    "page": "landing",
+    "recipe": "expressive-brand",
+    "recipeSelection": "expressive-brand",
+    "palette": "editorial-ink",
+    "paletteSelection": "editorial-ink",
+    "paletteGeneration": {
+      "keyColor": "#D91023",
+      "mode": "light",
+      "character": "vivid",
+      "harmony": "tonal",
+      "temperature": "warm"
+    },
+    "tokenCanon": null,
+    "profile": "editorial"
+  },
+  "bundle": {
+    "kind": "bundle",
+    "path": ".styleseed/effective-rules.md",
+    "sha256": "c8ceec31acbd4d153f0b45c2fdaeb0c96fdf61c674942990bd136998325667d3",
+    "bytes": 31521
+  },
+  "outputs": [
+    {
+      "kind": "bundle",
+      "path": ".styleseed/effective-rules.md",
+      "sha256": "c8ceec31acbd4d153f0b45c2fdaeb0c96fdf61c674942990bd136998325667d3",
+      "bytes": 31521
+    },
+    {
+      "kind": "palette-json",
+      "path": ".styleseed/palette.json",
+      "sha256": "9d2bb4953d42292a4882f951f8c92911873c6a41914d6a99ea9bd65d299dc575",
+      "bytes": 6046
+    },
+    {
+      "kind": "palette-css",
+      "path": ".styleseed/palette.css",
+      "sha256": "c78fbe250cadc164dfbfc5bddeca96d65b594225a09e1ba0fca67640d38ebecc",
+      "bytes": 1157
+    },
+    {
+      "kind": "system-css",
+      "path": ".styleseed/system.css",
+      "sha256": "62c97822170536586a77852fffc57c3e5ac1e1810282af027fea27bb54dd3976",
+      "bytes": 238
+    }
+  ],
+  "palette": {
+    "json": {
+      "kind": "palette-json",
+      "path": ".styleseed/palette.json",
+      "sha256": "9d2bb4953d42292a4882f951f8c92911873c6a41914d6a99ea9bd65d299dc575",
+      "bytes": 6046
+    },
+    "css": {
+      "kind": "palette-css",
+      "path": ".styleseed/palette.css",
+      "sha256": "c78fbe250cadc164dfbfc5bddeca96d65b594225a09e1ba0fca67640d38ebecc",
+      "bytes": 1157
+    }
+  },
+  "sources": [
+    {
+      "id": "agent-execution",
+      "sha256": "f36ebc365ab241074a648f5288aea5964ff4789b88375f3afbf0a0f564961152",
+      "bytes": 332
+    },
+    {
+      "id": "core",
+      "sha256": "c266458625238fc647b40eb15a80476ee116d3b8e4fbd9bee71db917f2c7a33d",
+      "bytes": 8400
+    },
+    {
+      "id": "grammar",
+      "sha256": "c4fbfe1dbecf6d6b5b0300dc4e4573452177464cac0d43640436acba59deae55",
+      "bytes": 967
+    },
+    {
+      "id": "adapter",
+      "sha256": "7b5b5c34b0b235dca329e6384ccb94c66ee65a348bbe7142277ae7bbda3c13b0",
+      "bytes": 714
+    },
+    {
+      "id": "domain",
+      "sha256": "121e623c8d1b5b647422aa0a37baaa5f8f5021327cee55d127b66f4e113fa0de",
+      "bytes": 1222
+    },
+    {
+      "id": "page",
+      "sha256": "f4da394144f34d3f1aa256b9caf0320b82c4523b068bae893c92413e622c82ef",
+      "bytes": 2044
+    },
+    {
+      "id": "recipe",
+      "sha256": "95befeb0a0a3ffaecdfebde333231f33cb29052a13523c087d3b10ffc3c3be82",
+      "bytes": 1984
+    },
+    {
+      "id": "palette",
+      "sha256": "513ccb19b347a67e850b6d31691d66b5881eb538d88ac13e4ad680c43fa7b658",
+      "bytes": 2193
+    },
+    {
+      "id": "profile",
+      "sha256": "8bef636824524b82d7690f302eca6b31ea0f9650a7aa4bc05d0d01312634e4e8",
+      "bytes": 321
+    },
+    {
+      "id": "lock",
+      "sha256": "157672a38b779faf68e47f66442e1b3f23b68fbcdda2f85df399468370810f90",
+      "bytes": 392
+    },
+    {
+      "id": "rules",
+      "sha256": "d71b5bec04cd2aa71b7cfaf6a8f3a163d3aa0b7ede5290082bfeeb2c780d91da",
+      "bytes": 7147
+    },
+    {
+      "id": "craft",
+      "sha256": "cf337a06f68960ee01e99fa734da2955fe67db990e7cda3fb1d2729acd0bd1bd",
+      "bytes": 4870
+    }
+  ]
+}

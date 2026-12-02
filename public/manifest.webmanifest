@@ -1,0 +1,16 @@
+{
+  "name": "Iris Gálvez López",
+  "short_name": "Iris Gálvez",
+  "description": "Animadora, psicóloga y embajadora de Marca Perú en Chile. Eventos, gastronomía, viajes y bienestar.",
+  "lang": "es-CL",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FCF1E7",
+  "theme_color": "#CB001C",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

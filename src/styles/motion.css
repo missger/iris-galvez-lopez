@@ -1,0 +1,18 @@
+/* Silk standard. Solo transform/opacity. Con prefers-reduced-motion: reduce nada se anima y todo queda visible. */
+@keyframes revelar { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    [data-reveal] { animation: revelar linear both; animation-timeline: view(); animation-range: entry 0% cover 24%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .reveal-on [data-reveal] { transition: opacity var(--dur) var(--ease-silk), transform var(--dur) var(--ease-silk); }
+    .reveal-on [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(28px); }
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; animation-timing-function: var(--ease-silk); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
