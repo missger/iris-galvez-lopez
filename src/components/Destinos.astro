@@ -1,26 +1,167 @@
 ---
-import MapaDestinos from './MapaDestinos.astro';
+/* "Destinos con alma": escena fija (sticky) donde un avión recorre la ruta Chiclayo → Lima → Santiago con el scroll
+   y el fondo cambia al lugar de cada parada. Todo con scroll-driven CSS (transform/opacity) sobre la línea de tiempo
+   de la sección (--viaje). Sin soporte, con reduced-motion: escena estática con la ruta completa y las 3 paradas en lista. */
+import Foto from './Foto.astro';
 import Boton from './Boton.astro';
-import Tramo from './Tramo.astro';
+import { destinos } from '../data/destinos';
+import { mapa } from '../data/mapa';
+
+const H = mapa.alto;
+const P = destinos.map((d) => ({ x: d.x, y: (d.y / 100) * H }));
+const [a, b, c] = P;
+// Ruta: dos cúbicas (Chiclayo→Lima por la costa, Lima→Santiago por el mar)
+const seg1 = [a, { x: a.x + 10, y: a.y + 8 }, { x: b.x - 8, y: b.y - 12 }, b];
+const seg2 = [b, { x: b.x + 8, y: b.y + 12 }, { x: c.x - 40, y: c.y - 60 }, c];
+const ruta = `M${a.x} ${a.y} C${seg1[1].x} ${seg1[1].y} ${seg1[2].x} ${seg1[2].y} ${b.x} ${b.y} C${seg2[1].x} ${seg2[1].y} ${seg2[2].x} ${seg2[2].y} ${c.x} ${c.y}`;
+const bez = (s: typeof seg1, t: number) => {
+  const m = 1 - t;
+  const k = [m * m * m, 3 * m * m * t, 3 * m * t * t, t * t * t];
+  const d = [-3 * m * m, 3 * m * m - 6 * m * t, 6 * m * t - 3 * t * t, 3 * t * t];
+  return {
+    x: k.reduce((acc, v, i) => acc + v * s[i].x, 0), y: k.reduce((acc, v, i) => acc + v * s[i].y, 0),
+    ang: (Math.atan2(d.reduce((acc, v, i) => acc + v * s[i].y, 0), d.reduce((acc, v, i) => acc + v * s[i].x, 0)) * 180) / Math.PI,
+  };
+};
+// Línea de tiempo: paradas y vuelos (proporción del recorrido sticky)
+const T = { c0: 0.2, v1: 0.36, l1: 0.58, v2: 0.8 };
+const pct = (v: number) => (v * 100).toFixed(1) + '%';
+const pos = (p: { x: number; y: number }) => `translate(${p.x.toFixed(2)}%, ${((p.y / H) * 100).toFixed(2)}%)`;
+const marcos: string[] = [];
+const giros: string[] = [];
+const mascara: string[] = [];
+const tramo = (s: typeof seg1, t0: number, t1: number) => {
+  for (let i = 0; i <= 12; i++) {
+    const q = bez(s, i / 12); const p = t0 + ((t1 - t0) * i) / 12;
+    marcos.push(`${pct(p)} { transform: ${pos(q)}; }`);
+    giros.push(`${pct(p)} { transform: rotate(${q.ang.toFixed(1)}deg); }`);
+    mascara.push(`${pct(p)} { transform: scaleY(${(q.y / H).toFixed(3)}); }`);
+  }
+};
+marcos.push(`0% { transform: ${pos(a)}; }`); giros.push(`0% { transform: rotate(${bez(seg1, 0).ang.toFixed(1)}deg); }`); mascara.push(`0% { transform: scaleY(${(a.y / H).toFixed(3)}); }`);
+tramo(seg1, T.c0, T.v1);
+tramo(seg2, T.l1, T.v2);
+marcos.push(`100% { transform: ${pos(c)}; }`); giros.push(`100% { transform: rotate(${bez(seg2, 1).ang.toFixed(1)}deg); }`); mascara.push(`100% { transform: scaleY(1); }`);
+const css = `@keyframes viaje-avion { ${marcos.join(' ')} } @keyframes viaje-giro { ${giros.join(' ')} } @keyframes viaje-ruta { ${mascara.join(' ')} }`;
 ---
-<section id="destinos" class="seccion destinos" aria-labelledby="destinos-titulo">
-  <Tramo />
-  <div class="contenedor">
-    <div class="cabeza">
-      <div>
+<section id="destinos" class="viaje" aria-labelledby="destinos-titulo" data-viaje>
+  <div class="escenario">
+    <div class="fondos" aria-hidden="true">
+      {destinos.map((d, i) => <div class={`fondo f${i}`}><Foto id={d.foto} alt="" sizes="100vw" widths={[640, 960, 1280, 1600, 1920]} /></div>)}
+    </div>
+    <div class="contenedor lienzo">
+      <header class="cabeza">
         <p class="eyebrow">Viajes</p>
         <h2 id="destinos-titulo" class="display titulo">Destinos <em>con alma</em></h2>
+      </header>
+
+      <figure class="mapa">
+        <svg viewBox={`0 0 100 ${H}`} role="img" aria-labelledby="mapa-desc" class="svg">
+          <desc id="mapa-desc">Mapa de Perú y Chile con la ruta Chiclayo, Lima y Santiago.</desc>
+          <defs>
+            <mask id="m-ruta" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height={H}>
+              <rect class="cortina-ruta" width="100" height={H} fill="#fff" />
+            </mask>
+          </defs>
+          <g class="paises"><path d={mapa.peru} /><path d={mapa.chile} /></g>
+          <path d={ruta} class="ruta-fondo" />
+          <path d={ruta} class="ruta" mask="url(#m-ruta)" />
+        </svg>
+        <div class="avion-pista" aria-hidden="true">
+          <span class="avion"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M22 12 13.5 9.5 9 2.5H6.8l2.2 7.3-4.8-.3L2.6 7H1l1 5-1 5h1.6l1.6-2.5 4.8-.3-2.2 7.3H9l4.5-7z" fill="currentColor" /></svg></span>
+        </div>
+        {destinos.map((d, i) => (
+          <button type="button" class={`punto p${i}`} style={`left:${d.x}%;top:${d.y}%`} data-parada={i} aria-label={`Ir a ${d.nombre}, ${d.pais}`}>
+            <span class="aro" aria-hidden="true"></span><span class="etiqueta">{d.nombre}</span>
+          </button>
+        ))}
+      </figure>
+
+      <div class="paradas">
+        {destinos.map((d, i) => (
+          <article class={`parada t${i}`} aria-labelledby={`t-${d.id}`}>
+            <p class="pais">{d.pais}</p>
+            <h3 id={`t-${d.id}`} class="display">{d.nombre}</h3>
+            <p class="frase">{d.frase}</p>
+            <p class="credito">{d.credito}</p>
+          </article>
+        ))}
       </div>
-      <p class="bajada">Del norte del Perú a mi hogar en Santiago: un hilo rojo que une sabores, plazas y personas. Toca cada punto del mapa.</p>
+
+      <div class="cta"><Boton cotiza tipo="viaje" variante="claro" icono="avion">Diseñemos una ruta para tu grupo</Boton></div>
     </div>
-    <MapaDestinos />
-    <div class="cta"><Boton cotiza tipo="viaje" variante="secundario" icono="avion">Diseñemos una ruta para tu grupo</Boton></div>
   </div>
 </section>
+<style set:html={css}></style>
+<script>
+  import '../scripts/viaje';
+</script>
 <style>
-  .destinos { background: var(--marfil); border-top: var(--filete); }
-  .cabeza { display: grid; gap: var(--space-6); margin-bottom: var(--space-12); }
-  .cta { margin-top: var(--space-12); }
-  @media (max-width: 420px) { .cta :global(.boton) { white-space: normal; text-align: left; } }
-  @media (min-width: 1024px) { .cabeza { grid-template-columns: 1fr 1fr; align-items: end; gap: var(--space-16); } }
+  .viaje { position: relative; background: var(--carbon); color: var(--noche-fg); }
+  .escenario { position: relative; overflow: hidden; isolation: isolate; }
+  .fondos { position: absolute; inset: 0; z-index: -1; }
+  .fondo { position: absolute; inset: 0; }
+  .fondo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .fondo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 16 16 / 0.82) 0%, rgb(20 16 16 / 0.35) 45%, rgb(20 16 16 / 0.88) 100%); }
+  .f1, .f2 { opacity: 0; }
+
+  .lienzo { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'cabeza mapa' 'paradas mapa' 'cta cta'; gap: var(--space-6) var(--space-4); padding-block: var(--space-20); }
+  .cabeza { grid-area: cabeza; }
+  .viaje :global(.eyebrow) { color: var(--oro); }
+  .viaje :global(.titulo em) { color: var(--oro); }
+  .mapa { grid-area: mapa; position: relative; height: min(46svh, 360px); aspect-ratio: 100 / 278; align-self: start; }
+  .svg { width: 100%; height: 100%; overflow: visible; }
+  .paises path { fill: rgb(255 251 247 / 0.14); stroke: rgb(255 251 247 / 0.55); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .ruta-fondo { fill: none; stroke: rgb(255 251 247 / 0.35); stroke-width: 1.5px; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+  .ruta { fill: none; stroke: var(--oro); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .cortina-ruta { transform-box: view-box; transform-origin: 0 0; }
+  .avion-pista { position: absolute; inset: 0; pointer-events: none; transform: translate(71%, 82.7%); }
+  .avion { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; color: var(--noche-fg); filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.5)); display: grid; place-items: center; transform: rotate(60deg); }
+  .punto { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; color: inherit; }
+  .aro { width: 12px; height: 12px; border-radius: 999px; background: var(--rojo); box-shadow: 0 0 0 3px var(--noche-fg); }
+  .etiqueta { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 1px 4px rgb(0 0 0 / 0.6); }
+  .p0 .etiqueta, .p1 .etiqueta { right: auto; left: 40px; }
+
+  .paradas { grid-area: paradas; display: grid; gap: var(--space-8); align-content: end; }
+  .parada { display: grid; gap: var(--space-2); max-width: 36ch; }
+  .pais { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro); }
+  .parada h3 { font-size: clamp(2rem, 1.4rem + 3vw, 4.5rem); line-height: 1; }
+  .frase { font-size: 1.125rem; color: var(--noche-fg); text-wrap: pretty; }
+  .credito { font-size: 0.875rem; color: var(--noche-muted); }
+  .cta { grid-area: cta; }
+  @media (max-width: 420px) { .cta :global(.boton) { white-space: normal; } }
+
+  @media (min-width: 1024px) {
+    .lienzo { grid-template-columns: 1fr 1fr; grid-template-areas: 'cabeza mapa' 'paradas mapa' 'cta mapa'; align-items: end; column-gap: var(--space-16); }
+    .mapa { height: min(78svh, 640px); justify-self: center; }
+    .fondo::after { background: linear-gradient(90deg, rgb(20 16 16 / 0.9) 0%, rgb(20 16 16 / 0.55) 50%, rgb(20 16 16 / 0.25) 100%); }
+  }
+
+  /* Escena con scroll: solo donde hay scroll-driven animations y se acepta movimiento */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .viaje { height: 360svh; view-timeline-name: --viaje; }
+      .escenario { position: sticky; top: 0; height: 100svh; }
+      .lienzo { height: 100%; padding-block: calc(var(--space-16) + 40px) calc(var(--space-6) + 96px + env(safe-area-inset-bottom)); grid-template-rows: auto 1fr auto; }
+      @media (min-width: 1024px) { .lienzo { padding-bottom: var(--space-10); } }
+      .paradas { display: block; position: relative; }
+      .parada { position: absolute; inset: auto 0 0 0; }
+      .fondo, .parada, .avion-pista, .avion, .cortina-ruta, .aro { animation-timeline: --viaje; animation-range: contain 0% contain 100%; animation-fill-mode: both; animation-timing-function: linear; }
+      .f0, .t0 { animation-name: parada-0; }
+      .f1, .t1 { animation-name: parada-1; }
+      .f2, .t2 { animation-name: parada-2; }
+      .fondo :global(img) { animation: acercar linear both; animation-timeline: --viaje; animation-range: contain 0% contain 100%; }
+      .avion-pista { animation-name: viaje-avion; }
+      .avion { animation-name: viaje-giro; }
+      .cortina-ruta { animation-name: viaje-ruta; }
+      .p0 .aro { animation-name: activo-0; } .p1 .aro { animation-name: activo-1; } .p2 .aro { animation-name: activo-2; }
+    }
+  }
+  @keyframes parada-0 { 0%, 22% { opacity: 1; transform: none; } 32%, 100% { opacity: 0; transform: translateY(-16px); } }
+  @keyframes parada-1 { 0%, 24% { opacity: 0; transform: translateY(16px); } 34%, 58% { opacity: 1; transform: none; } 68%, 100% { opacity: 0; transform: translateY(-16px); } }
+  @keyframes parada-2 { 0%, 64% { opacity: 0; transform: translateY(16px); } 76%, 100% { opacity: 1; transform: none; } }
+  @keyframes acercar { from { transform: scale(1.12); } to { transform: scale(1); } }
+  @keyframes activo-0 { 0%, 22% { transform: scale(1.6); } 32%, 100% { transform: none; } }
+  @keyframes activo-1 { 0%, 26% { transform: none; } 36%, 58% { transform: scale(1.6); } 68%, 100% { transform: none; } }
+  @keyframes activo-2 { 0%, 70% { transform: none; } 80%, 100% { transform: scale(1.6); } }
 </style>

@@ -16,7 +16,7 @@ const { id, alt, sizes, widths = [320, 480, 640, 800, 960, 1280], prioridad = fa
 const src = (fotos[`../assets/fotos/${id}.jpg`] ?? fotos[`../assets/reels/${id}.jpg`])?.default;
 if (!src) throw new Error(`Foto inexistente: ${id}`);
 const anchos = widths.filter((w) => w <= src.width);
-if (anchos.length === 0) anchos.push(src.width);
+if (!anchos.length || anchos[anchos.length - 1] < src.width) anchos.push(src.width);
 ---
 <Picture
   src={src}
@@ -25,7 +25,7 @@ if (anchos.length === 0) anchos.push(src.width);
   fallbackFormat="jpg"
   widths={anchos}
   sizes={sizes}
-  quality={prioridad ? 50 : 50}
+  quality={50}
   loading={prioridad ? 'eager' : 'lazy'}
   fetchpriority={prioridad ? 'high' : 'auto'}
   decoding="async"

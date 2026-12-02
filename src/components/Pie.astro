@@ -1,5 +1,5 @@
 ---
-import Espiral from './Espiral.astro';
+import MarcaPeru from './MarcaPeru.astro';
 import Logo from './Logo.astro';
 import Icono from './Icono.astro';
 import { perfil } from '../data/perfil';
@@ -7,7 +7,7 @@ const anio = new Date().getFullYear();
 ---
 <footer class="noche pie">
   <div class="contenedor rejilla">
-    <Espiral tamano={64} trazo={2} class="espiral" />
+    <MarcaPeru ancho={104} class="espiral" />
     <p class="frase display">Del Perú al mundo, <em>con sabor y propósito.</em></p>
     <div class="fila">
       <Logo />
@@ -24,7 +24,7 @@ const anio = new Date().getFullYear();
 <style>
   .pie { padding-block: var(--space-16); border-top: 1px solid var(--oro); }
   .rejilla { display: grid; gap: var(--space-8); }
-  .pie :global(.espiral) { color: var(--rojo); }
+  .pie :global(.espiral) { color: var(--noche-fg); }
   .frase { font-size: clamp(2rem, 1.2rem + 3vw, 3rem); font-style: italic; line-height: 1.1; max-width: 20ch; }
   .frase em { color: var(--oro); }
   .fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); padding-top: var(--space-8); border-top: 1px solid var(--noche-linea); }

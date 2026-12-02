@@ -17,6 +17,10 @@
   --noche-fg: #FFFBF7;
   --noche-muted: #C9BDB3; /* 10,3:1 sobre carbón */
   --noche-linea: #3A302D;
+  /* manta andina (solo la franja decorativa de Mesa) */
+  --telon-sombra: #5C000C; --telon-medio: #A30014; --telon-luz: #D51A31; /* terciopelo del telón y la alfombra */
+  --manta-rosa: #E2457B; --manta-naranja: #F07B1F; --manta-amarillo: #F5C518; --manta-verde: #1F8A4C; --manta-azul: #1F4FA8;
+  --marca-peru: #DA291C; /* rojo Marca Perú (Pantone 485 C), solo para su logo */
   --oro: #C9A55C;        /* dorado de salón: solo filetes, iconos y texto sobre carbón (8,1:1) */
   --blanco: #FFFFFF;     /* hoja de bienestar y campos */
   --negro: #000000;      /* fondo de pantalla de los reels */

@@ -35,7 +35,7 @@
 <style>
   .instalar {
     position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); z-index: 61;
-    bottom: calc(108px + env(safe-area-inset-bottom)); max-width: 520px; margin-inline: auto;
+    bottom: calc(var(--barra-alto, calc(96px + env(safe-area-inset-bottom))) + 12px); max-width: 520px; margin-inline: auto;
     display: flex; gap: var(--space-3); align-items: center; justify-content: space-between; flex-wrap: wrap;
     padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--carbon); color: var(--noche-fg);
     border-top: 1px solid var(--oro); box-shadow: var(--sombra); font-size: 0.875rem;

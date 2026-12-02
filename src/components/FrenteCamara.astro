@@ -18,8 +18,8 @@ import { reels } from '../data/medios';
     </div>
     <div class="rejilla">
       <figure class="set" data-reveal>
-        <Foto id="tv-1" alt="Iris con micrófono mientras un camarógrafo la graba para Panamericana TV en Santiago" sizes="(min-width: 1024px) 36vw, 100vw" />
-        <figcaption>Grabación para Panamericana TV en Chile.</figcaption>
+        <Foto id="camara-photocall" alt="Iris de blazer negro y vestido rojo en el photocall de prensa de The World’s 50 Best Vineyards en Santiago" sizes="(min-width: 1024px) 34vw, 100vw" />
+        <figcaption>Photocall de prensa · The World’s 50 Best Vineyards, Santiago.</figcaption>
       </figure>
       <ul role="list" class="reels" aria-label="Reels destacados">
         {reels.map((r) => <li><ReelTarjeta reel={r} /></li>)}
@@ -44,7 +44,7 @@ import { reels } from '../data/medios';
   .cabeza { display: grid; gap: var(--space-6); margin-bottom: var(--space-12); }
   .bajada em { font-style: italic; color: var(--noche-fg); }
   .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
-  .set :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .set :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
   .set figcaption { font-size: 0.875rem; color: var(--noche-muted); margin-top: var(--space-3); }
   ul.reels {
     display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: var(--space-4);

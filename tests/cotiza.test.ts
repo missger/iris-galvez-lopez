@@ -37,3 +37,11 @@ test('enlace de correo con asunto por tipo y cuerpo codificado', () => {
   assert.equal(q.get('body'), mensajeSolicitud({ ...completa, empresa: 'A & B' }));
   assert.equal(new URLSearchParams(enlaceCorreo(vacia, 'x@y.cl').split('?')[1]).get('subject'), 'Solicitud de evento');
 });
+
+test('Enter avanza al siguiente campo del paso; solo cambia de paso en el último campo; en el último paso nunca envía', async () => {
+  const { accionEnter } = await import('../src/lib/cotiza.ts');
+  assert.equal(accionEnter(0, 2, 1, 3), 'campo'); // Fecha → Invitados (no salta Invitados)
+  assert.equal(accionEnter(1, 2, 1, 3), 'paso'); // Invitados → paso 3
+  assert.equal(accionEnter(0, 3, 2, 3), 'campo'); // Nombre → Empresa (no envía)
+  assert.equal(accionEnter(2, 3, 2, 3), 'nada'); // último campo del último paso: el envío es solo con el botón
+});

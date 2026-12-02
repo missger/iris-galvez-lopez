@@ -24,3 +24,9 @@ export const enlaceCorreo = (s: Solicitud, correo: string) => {
   const asunto = s.tipo ? `Solicitud de evento — ${etiquetaTipo(s.tipo)}` : 'Solicitud de evento';
   return `mailto:${correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensajeSolicitud(s))}`;
 };
+
+/** Qué hace Enter en un campo de la hoja: pasar al siguiente campo, al siguiente paso, o nada (enviar es solo con el botón). */
+export function accionEnter(campo: number, totalCampos: number, paso: number, totalPasos: number): 'campo' | 'paso' | 'nada' {
+  if (campo < totalCampos - 1) return 'campo';
+  return paso < totalPasos - 1 ? 'paso' : 'nada';
+}

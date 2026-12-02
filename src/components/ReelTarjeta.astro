@@ -13,6 +13,7 @@ const { reel } = Astro.props;
   </div>
   <figcaption>
     <span class="titulo-reel">{reel.titulo}</span>
+    <span class="aviso" data-reel-aviso role="status" hidden>No se pudo cargar el video aquí.</span>
     <a href={reel.url} target="_blank" rel="noopener" class="ver">Ver en Instagram<span class="sr-only"> (se abre en otra pestaña)</span></a>
   </figcaption>
 </figure>
@@ -24,6 +25,9 @@ const { reel } = Astro.props;
   }
   .reel-pantalla :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .reel-pantalla :global(iframe) { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border: 0; background: var(--negro); }
+  .reel-pantalla :global(iframe.cargando) { opacity: 0; }
+  .aviso { color: var(--noche-muted); }
+  .aviso[hidden] { display: none; }
   .play {
     position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 999px; border: 1px solid var(--oro);
     display: grid; place-items: center; cursor: pointer;

@@ -2,36 +2,42 @@
 import Tramo from './Tramo.astro';
 import Foto from './Foto.astro';
 import Boton from './Boton.astro';
-import Espiral from './Espiral.astro';
+import MarcaPeru from './MarcaPeru.astro';
+import Icono, { type NombreIcono } from './Icono.astro';
 import Logo from './Logo.astro';
 import { servicios } from '../data/servicios';
 import { perfil } from '../data/perfil';
 const pasos = ['Conversamos', 'Diseñamos la experiencia', 'Producimos', 'Lo vives'];
+const iconos: Record<string, NombreIcono> = { gala: 'copa', corporativo: 'chispa', premiacion: 'trofeo', capacitacion: 'personas', viaje: 'avion', animacion: 'microfono' };
 const galeria = [
   { id: 'embajada', alt: 'Iris en la Residencia del Embajador del Perú en Chile, junto a la bandera peruana y autoridades' },
-  { id: 'gala-noche', alt: 'Iris de rojo y negro en una gala nocturna con un invitado de bufanda roja' },
+  { id: 'ajiseco', alt: 'Iris brindando con los anfitriones en el aniversario de Ají Seco Andino' },
   { id: 'taller', alt: 'Equipo con poleras de colores en el taller de team building “Enciende la energía”' },
   { id: 'panchita', alt: 'Grupo celebrando en Panchita junto a PROMPERÚ en Chile' },
 ];
 ---
 <section id="eventos" class="seccion eventos" aria-labelledby="eventos-titulo">
   <Tramo />
-  <div class="contenedor">
-    <div class="cabeza">
-      <div>
+  <div class="teatro">
+    <div class="tablas">
+      <Foto id="kennedy-salon" alt="" sizes="100vw" widths={[640, 960, 1280, 1600]} class="escena" />
+      <div class="contenedor rotulo">
+        <Logo variante="ig" tamano={84} class="logo-ig" />
         <p class="eyebrow">Eventos · IG Producciones</p>
-        <h2 id="eventos-titulo" class="display titulo">Experiencias que unen <em>sabor, cultura y bienestar</em></h2>
-      </div>
-      <div class="intro">
-        <Logo variante="ig" tamano={72} class="logo-ig" />
-        <p class="bajada">Con IG Producciones, mi productora de eventos y capacitaciones, y junto a Paracas Negocios, la red que dirijo hace 16 años, creo eventos que reúnen mis cuatro mundos: la cámara, la mesa, el bienestar y el Perú.</p>
+        <h2 id="eventos-titulo" class="display">Experiencias que unen <em>sabor, cultura y bienestar</em></h2>
       </div>
     </div>
+    <div class="telon telon-izq" aria-hidden="true"></div>
+    <div class="telon telon-der" aria-hidden="true"></div>
+    <div class="bambalina" aria-hidden="true"></div>
+  </div>
+  <div class="contenedor">
+    <p class="bajada intro">Con IG Producciones, mi productora de eventos y capacitaciones, y junto a Paracas Negocios, la red que dirijo hace 16 años, creo eventos que reúnen mis cuatro mundos: la cámara, la mesa, el bienestar y el Perú.</p>
 
     <ul role="list" class="servicios">
       {servicios.map((s, i) => (
         <li data-reveal>
-          <Espiral tamano={36} trazo={3} class="ico" />
+          <span class="ico"><Icono nombre={iconos[s.id]} tamano={28} /></span>
           <span class="num display">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="display">{s.titulo}</h3>
           <p>{s.texto}</p>
@@ -59,14 +65,19 @@ const galeria = [
       {galeria.map((g) => <li data-reveal><Foto id={g.id} alt={g.alt} sizes="(min-width: 1024px) 24vw, 50vw" /></li>)}
     </ul>
 
-    <ol class="pasos" aria-label="Cómo trabajamos">
-      {pasos.map((p, i) => <li data-reveal><span class="display">{i + 1}</span>{p}</li>)}
-    </ol>
+  </div>
+  <div class="alfombra">
+    <div class="contenedor">
+      <p id="alfombra-titulo" class="eyebrow">La alfombra roja de tu evento</p>
+      <ol class="pasos">
+        {pasos.map((p, i) => <li data-reveal><span class="display">{i + 1}</span>{p}</li>)}
+      </ol>
+    </div>
   </div>
 </section>
 <section class="rojo cta-final" aria-labelledby="cta-titulo">
   <div class="contenedor cta-rejilla">
-    <Espiral tamano={160} trazo={4} class="espiral-final" data-hilo-cierre />
+    <MarcaPeru ancho={200} class="logo-final" data-hilo-cierre />
     <div>
       <h2 id="cta-titulo" class="display">¿Listo para vivir el Perú con los cinco sentidos?</h2>
       <div class="acciones">
@@ -77,14 +88,44 @@ const galeria = [
   </div>
 </section>
 <style>
-  .cabeza { display: grid; gap: var(--space-8); }
-  .intro { display: grid; gap: var(--space-6); justify-items: start; }
-  .intro :global(.logo-ig) { color: var(--oro); }
+  .eventos { padding-block: 0; }
+  /* ── Teatro: escenario con telón rojo que se abre con el scroll ── */
+  .teatro { position: relative; overflow: hidden; isolation: isolate; background: var(--carbon); }
+  .tablas { position: relative; min-height: min(88svh, 760px); display: grid; align-items: center; color: var(--noche-fg); }
+  .tablas :global(.escena) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .tablas::before { content: ''; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(ellipse 55% 60% at 50% 45%, rgb(255 236 200 / 0.28), transparent 70%), linear-gradient(180deg, rgb(20 16 16 / 0.78), rgb(20 16 16 / 0.62) 50%, rgb(20 16 16 / 0.92)); }
+  .rotulo { display: grid; justify-items: center; text-align: center; gap: var(--space-5); padding-block: var(--space-24) var(--space-16); }
+  .rotulo :global(.logo-ig) { color: var(--oro); }
+  .rotulo :global(.eyebrow) { color: var(--oro); }
+  .rotulo h2 { font-size: clamp(2rem, 1.2rem + 4vw, 4.5rem); line-height: 1.02; max-width: 16ch; text-wrap: balance; }
+  .rotulo h2 em { font-style: italic; color: var(--oro); }
+  .telon { position: absolute; top: 0; bottom: 0; width: 51%; z-index: 2; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 18%, transparent 75%, rgb(0 0 0 / 0.45)),
+      repeating-linear-gradient(90deg, var(--telon-sombra) 0, var(--telon-medio) 14px, var(--telon-luz) 26px, var(--telon-medio) 40px, var(--telon-sombra) 56px);
+    transform: translateX(-100%); }
+  .telon-izq { left: 0; box-shadow: inset -6px 0 0 var(--oro); }
+  .telon-der { right: 0; transform: translateX(100%); box-shadow: inset 6px 0 0 var(--oro); }
+  .bambalina { position: absolute; inset: 0 0 auto 0; height: 56px; z-index: 3; pointer-events: none;
+    background: repeating-linear-gradient(90deg, var(--telon-sombra) 0, var(--telon-luz) 30px, var(--telon-sombra) 60px);
+    -webkit-mask: radial-gradient(30px 18px at 30px 100%, transparent 98%, #000) 0 0 / 60px 100%;
+            mask: radial-gradient(30px 18px at 30px 100%, transparent 98%, #000) 0 0 / 60px 100%;
+    border-bottom: 3px solid var(--oro); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .telon-izq { animation: abrir-izq linear both; animation-timeline: view(); animation-range: entry 80% cover 55%; }
+      .telon-der { animation: abrir-der linear both; animation-timeline: view(); animation-range: entry 80% cover 55%; }
+    }
+  }
+  @keyframes abrir-izq { from { transform: none; } to { transform: translateX(-100%); } }
+  @keyframes abrir-der { from { transform: none; } to { transform: translateX(100%); } }
+  .intro { margin-top: var(--space-16); }
   .servicios { display: grid; gap: 0; margin-top: var(--space-16); border-top: var(--filete); }
   .servicios li { display: grid; grid-template-columns: 44px 1fr; column-gap: var(--space-4); row-gap: var(--space-2); padding-block: var(--space-8); border-bottom: var(--filete); }
   .servicios :global(.ico) { color: var(--rojo); grid-row: 1 / span 3; }
   .num { font-size: 0.875rem; color: var(--muted); font-family: var(--font-sans); letter-spacing: 0.12em; }
-  .servicios h3 { font-size: 1.5rem; line-height: 1.15; }
+  .servicios h3 { font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem); line-height: 1.15; }
   .servicios p { color: var(--muted); grid-column: 2; }
   .mas { grid-column: 2; justify-self: start; min-height: var(--tap); padding: 0; border: 0; background: none; cursor: pointer; color: var(--rojo); font-weight: 600; text-decoration: underline; text-underline-offset: 0.3em; }
   .caso { display: grid; gap: var(--space-8); margin-top: var(--space-20); padding: var(--space-10) 0; border-block: var(--filete); }
@@ -97,25 +138,30 @@ const galeria = [
   cite { display: block; margin-top: var(--space-2); font-family: var(--font-sans); font-style: normal; font-size: 0.875rem; color: var(--muted); }
   .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-10); }
   .galeria :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-  .pasos { display: grid; gap: var(--space-4); margin: var(--space-16) 0 0; padding: 0; list-style: none; counter-reset: none; }
+  /* ── Alfombra roja: los 4 pasos sobre la alfombra, con bordes dorados ── */
+  .alfombra { margin-top: var(--space-20); padding-block: var(--space-12); color: var(--noche-fg);
+    background: linear-gradient(180deg, var(--oro) 0 3px, transparent 3px calc(100% - 3px), var(--oro) calc(100% - 3px)),
+      repeating-linear-gradient(90deg, var(--telon-medio) 0 2px, var(--rojo) 2px 6px); }
+  .alfombra :global(.eyebrow) { color: var(--noche-fg); }
+  .pasos { display: grid; gap: var(--space-5); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
   .pasos li { display: flex; align-items: center; gap: var(--space-4); font-size: 1.125rem; font-weight: 600; }
-  .pasos .display { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--rojo); color: var(--rojo); font-size: 1.5rem; font-weight: 500; flex: none; }
+  .pasos .display { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px; border: 1px solid var(--oro); color: var(--oro); background: var(--carbon); font-size: 1.5rem; font-weight: 500; flex: none; }
   .cta-final { padding-block: var(--space-20); overflow: hidden; }
   .cta-rejilla { display: grid; gap: var(--space-8); align-items: center; }
-  .cta-final :global(.espiral-final) { color: var(--noche-fg); width: 96px; height: 96px; }
+  .cta-final :global(.logo-final) { color: var(--noche-fg); width: 132px; height: auto; }
   .cta-final h2 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3rem); line-height: 1.05; text-wrap: balance; max-width: 18ch; }
   .acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
   .cta-final :global(.boton--secundario) { color: var(--noche-fg); }
   @media (max-width: 420px) { .acciones :global(.boton) { white-space: normal; } }
   @media (min-width: 1024px) {
-    .cabeza { grid-template-columns: 6fr 5fr; align-items: end; gap: var(--space-16); }
+    .intro { max-width: 70ch; }
     .servicios { grid-template-columns: repeat(3, 1fr); column-gap: var(--space-8); }
     .caso { grid-template-columns: 4fr 5fr 3fr; gap: var(--space-10); align-items: center; }
     .galeria { grid-template-columns: repeat(4, 1fr); gap: var(--space-4); }
     .pasos { grid-template-columns: repeat(4, 1fr); }
     .cta-final { padding-block: var(--space-24); }
     .cta-rejilla { grid-template-columns: auto 1fr; gap: var(--space-16); }
-    .cta-final :global(.espiral-final) { width: 160px; height: 160px; }
+    .cta-final :global(.logo-final) { width: 220px; }
     .cta-final h2 { font-size: 4.5rem; max-width: 16ch; }
   }
 </style>

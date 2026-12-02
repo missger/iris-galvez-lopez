@@ -1,7 +1,7 @@
 ---
 import Foto from './Foto.astro';
 import Boton from './Boton.astro';
-import Espiral from './Espiral.astro';
+import MarcaPeru from './MarcaPeru.astro';
 import { perfil } from '../data/perfil';
 const wa = `https://wa.me/${perfil.whatsapp}?text=${encodeURIComponent('Hola Iris, vi tu sitio web y quiero conversar sobre un evento.')}`;
 ---
@@ -22,7 +22,7 @@ const wa = `https://wa.me/${perfil.whatsapp}?text=${encodeURIComponent('Hola Iri
     <figure class="media">
       <Foto id="hero" alt="Iris Gálvez López de vestido negro y chal rojo en la gala de The World’s 50 Best Restaurants en Lima, junto al logo de Marca Perú" sizes="(min-width: 1024px) 52vw, 100vw" prioridad class="foto" />
       <figcaption>The World’s 50 Best Restaurants · Lima, 2026</figcaption>
-      <Espiral class="espiral-hero" tamano={132} trazo={5} data-hilo-carrete />
+      <p class="sello"><MarcaPeru ancho={96} class="logo-mp" /><span>Embajadora<br />oficial</span></p>
     </figure>
   </div>
 </section>
@@ -39,13 +39,14 @@ const wa = `https://wa.me/${perfil.whatsapp}?text=${encodeURIComponent('Hola Iri
   .media { position: relative; margin-inline: calc(-1 * var(--page-inset)); }
   .media :global(.foto), .media :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 62% 30%; }
   figcaption { padding: var(--space-3) var(--page-inset) 0; font-size: 0.875rem; color: var(--muted); letter-spacing: 0.04em; }
-  .media :global(.espiral-hero) { position: absolute; right: var(--space-6); bottom: calc(var(--space-6) + 1.6rem); width: 88px; height: 88px; color: var(--rojo); background: var(--marfil); border-radius: 999px; padding: 10px; }
+  .sello { position: absolute; left: var(--space-4); top: var(--space-4); display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); background: var(--papel); border-top: 2px solid var(--marca-peru); box-shadow: var(--sombra); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; }
+  .sello :global(.logo-mp) { color: var(--marca-peru); }
   @media (min-width: 1024px) {
     .hero { padding-block: var(--space-16) var(--space-24); }
     .rejilla { grid-template-columns: 5fr 6fr; align-items: center; gap: var(--space-16); }
     .media { margin-inline: 0; }
     .media :global(img) { aspect-ratio: 4 / 5; object-position: 66% 40%; }
     figcaption { padding-inline: 0; }
-    .media :global(.espiral-hero) { width: 132px; height: 132px; left: calc(-66px); right: auto; bottom: var(--space-16); padding: 14px; }
+    .sello { left: calc(-1 * var(--space-12)); top: var(--space-12); padding: var(--space-4) var(--space-6); }
   }
 </style>

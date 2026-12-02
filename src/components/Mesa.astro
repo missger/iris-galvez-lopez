@@ -1,61 +1,110 @@
 ---
+/* "En la mesa de los mejores": la sección es una carta de degustación sobre mantel, enmarcada por una franja de manta andina.
+   Platos reales (Jarana) a un lado de la carta, chefs y aniversarios al otro. */
 import Tramo from './Tramo.astro';
 import Foto from './Foto.astro';
 import Boton from './Boton.astro';
-const momentos = [
-  ['2026', 'The World’s 50 Best Restaurants en Lima: la primera vez que la gala se celebró en Perú.'],
-  ['2025', 'Latin America’s 50 Best Restaurants en Antigua Guatemala.'],
-  ['Santiago', 'Aniversarios de La Mar Cebichería (18 años), Ají Seco Andino y Brazas Taberna Peruana.'],
+const tiempos = [
+  { n: 'I', tiempo: 'Entrada', titulo: 'The World’s 50 Best Restaurants · Lima 2026', texto: 'La primera vez que la gala se celebró en Perú. Estuve ahí, como invitada y conocedora de hospitalidad y turismo gastronómico.' },
+  { n: 'II', tiempo: 'Fondo', titulo: 'Latin America’s 50 Best · Antigua Guatemala 2025', texto: 'La premiación gastronómica más influyente de la región, con la cocina peruana en lo más alto.' },
+  { n: 'III', tiempo: 'Postre', titulo: 'Aniversarios en Santiago', texto: 'La Mar Cebichería (18 años), Ají Seco Andino y Brazas Taberna Peruana: celebro y animo las fechas de los restaurantes que hacen grande nuestra cocina.' },
+];
+const chefs = [
+  { id: 'chef-maido', alt: 'Iris junto al chef Mitsuharu Tsumura, de Maido, y otro chef', pie: 'Con Mitsuharu Tsumura, de Maido' },
+  { id: 'gaston', alt: 'Iris con amigos en el aniversario 18 de La Mar Cebichería en Santiago', pie: '18 años de La Mar en Santiago' },
+  { id: 'chef-lamar', alt: 'Iris con el chef de La Mar Cebichería', pie: 'Con el chef de La Mar' },
 ];
 ---
 <section id="mesa" class="seccion mesa" aria-labelledby="mesa-titulo">
   <Tramo />
-  <div class="contenedor">
-    <p class="eyebrow">Gastronomía</p>
-    <h2 id="mesa-titulo" class="display titulo">En la mesa <em>de los mejores</em></h2>
-    <div class="editorial">
-      <figure class="f1" data-reveal>
-        <Foto id="chef-maido" alt="Iris junto al chef Mitsuharu Tsumura, de Maido, y otro chef en un restaurante" sizes="(min-width: 1024px) 40vw, 100vw" />
-        <figcaption>Con Mitsuharu Tsumura, de Maido.</figcaption>
+  <div class="manta" aria-hidden="true"></div>
+  <div class="contenedor rejilla">
+    <figure class="plato plato-1" data-reveal>
+      <Foto id="plato-ceviche" alt="Ceviche con chicharrón de pescado y camote sobre una manta andina de colores" sizes="(min-width: 1024px) 26vw, 100vw" />
+    </figure>
+
+    <article class="carta" aria-labelledby="mesa-titulo">
+      <p class="sobre">Menú de degustación</p>
+      <h2 id="mesa-titulo" class="display titulo">En la mesa <em>de los mejores</em></h2>
+      <svg class="cubiertos" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 12h44M76 12h44" /><path d="M54 4v7a2 2 0 0 0 4 0V4M56 11v10M66 4c-2 0-3 3-3 7h3v10" /></svg>
+      <ol class="tiempos">
+        {tiempos.map((t) => (
+          <li data-reveal>
+            <span class="tiempo"><span class="num display">{t.n}</span>{t.tiempo}</span>
+            <h3 class="display">{t.titulo}</h3>
+            <p>{t.texto}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="maridaje"><span>Maridaje</span><q class="display">La cocina peruana es nuestra mejor embajadora.</q></p>
+      <Boton cotiza tipo="gala" icono="copa">Lleva esta experiencia a tu empresa</Boton>
+    </article>
+
+    <div class="lado">
+      <figure class="plato plato-2" data-reveal>
+        <Foto id="plato-causa" alt="Plato peruano con choclo, camote y ají amarillo sobre manta andina" sizes="(min-width: 1024px) 22vw, 100vw" />
       </figure>
-      <figure class="f2" data-reveal>
-        <Foto id="chef-lamar" alt="Iris con el chef de La Mar Cebichería en su aniversario" sizes="(min-width: 1024px) 24vw, 50vw" />
-        <figcaption>18 años de La Mar en Santiago.</figcaption>
-      </figure>
-      <figure class="f3" data-reveal>
-        <Foto id="ajiseco" alt="Iris brindando con anfitriones en el aniversario de Ají Seco Andino" sizes="(min-width: 1024px) 24vw, 50vw" />
-        <figcaption>Aniversario de Ají Seco Andino.</figcaption>
-      </figure>
-      <blockquote class="cita display" data-reveal>“La cocina peruana es nuestra mejor embajadora.”</blockquote>
-      <div class="texto" data-reveal>
-        <p class="bajada">Recorro las cocinas del Perú y de Chile como conocedora de hospitalidad y turismo gastronómico. Estuve en las galas que ponen a nuestra cocina en el mapa del mundo, y celebro cada aniversario de los restaurantes que la hacen grande en Santiago.</p>
-        <ul role="list" class="momentos">
-          {momentos.map(([a, t]) => <li><span class="anio display">{a}</span><span>{t}</span></li>)}
-        </ul>
-        <Boton cotiza tipo="gala" variante="secundario" icono="copa">Lleva esta experiencia a tu empresa</Boton>
-      </div>
+      <ul role="list" class="chefs" aria-label="En la mesa con chefs">
+        {chefs.map((c) => <li><Foto id={c.id} alt={c.alt} sizes="(min-width: 1024px) 7vw, 30vw" widths={[160, 240, 320]} /><span>{c.pie}</span></li>)}
+      </ul>
     </div>
   </div>
+  <div class="manta" aria-hidden="true"></div>
 </section>
 <style>
-  .editorial { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-12); }
-  figure :global(img) { width: 100%; height: auto; object-fit: cover; }
-  .f1 { grid-column: 1 / -1; }
-  .f1 :global(img) { aspect-ratio: 4 / 5; }
-  .f2 :global(img), .f3 :global(img) { aspect-ratio: 3 / 4; }
-  figcaption { font-size: 0.875rem; color: var(--muted); margin-top: var(--space-2); }
-  .cita { grid-column: 1 / -1; font-size: 2rem; font-style: italic; color: var(--rojo); padding-block: var(--space-10); border-block: var(--filete); margin-block: var(--space-6); text-wrap: balance; }
-  .texto { grid-column: 1 / -1; display: grid; gap: var(--space-8); justify-items: start; }
-  .momentos { display: grid; gap: var(--space-4); width: 100%; }
-  .momentos li { display: grid; grid-template-columns: 6.5rem 1fr; gap: var(--space-4); padding-top: var(--space-4); border-top: var(--filete); }
-  .anio { font-size: 1.25rem; color: var(--rojo); }
-  @media (max-width: 420px) { .texto :global(.boton) { white-space: normal; text-align: left; } }
+  .mesa {
+    padding-block: 0;
+    /* mantel de lino: trama fina */
+    background:
+      repeating-linear-gradient(0deg, rgb(14 10 7 / 0.025) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgb(14 10 7 / 0.025) 0 1px, transparent 1px 4px),
+      var(--marfil);
+  }
+  /* Franja de manta andina (colores de los aguayos) */
+  .manta {
+    height: 20px;
+    background: repeating-linear-gradient(90deg,
+      var(--rojo) 0 18px, var(--manta-rosa) 18px 26px, var(--manta-naranja) 26px 40px, var(--manta-amarillo) 40px 46px,
+      var(--manta-verde) 46px 60px, var(--manta-azul) 60px 68px, var(--tinta) 68px 72px, var(--manta-amarillo) 72px 78px);
+    box-shadow: inset 0 3px 0 rgb(255 255 255 / 0.25), inset 0 -3px 0 rgb(0 0 0 / 0.2);
+  }
+  .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-10); padding-block: var(--space-16); }
+  .plato :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .plato-1 { margin-inline: calc(-1 * var(--page-inset)); }
+  .carta {
+    position: relative; display: grid; gap: var(--space-6); justify-items: center; text-align: center;
+    padding: var(--space-12) var(--space-6); background: var(--papel);
+    border: 1px solid var(--oro); outline: 1px solid var(--oro); outline-offset: -8px;
+    box-shadow: 0 30px 60px -30px rgb(14 10 7 / 0.35);
+  }
+  .sobre { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+  .cubiertos { width: 120px; height: 24px; fill: none; stroke: var(--oro); stroke-width: 1.2; stroke-linecap: round; }
+  .tiempos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); }
+  .tiempos li { display: grid; gap: var(--space-2); justify-items: center; }
+  .tiempo { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rojo); }
+  .num { font-size: 1.125rem; letter-spacing: 0; }
+  .tiempos h3 { font-size: 1.5rem; line-height: 1.15; text-wrap: balance; }
+  .tiempos p { color: var(--muted); max-width: 44ch; text-wrap: pretty; }
+  .maridaje { display: grid; gap: var(--space-2); padding-top: var(--space-6); border-top: 1px solid var(--oro); width: 100%; }
+  .maridaje span { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+  .maridaje q { font-size: 1.5rem; font-style: italic; color: var(--rojo); quotes: '“' '”'; }
+  .lado { display: grid; gap: var(--space-6); }
+  .plato-2 { display: none; }
+  .chefs { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+  .chefs li { display: grid; gap: var(--space-2); font-size: 0.875rem; color: var(--muted); line-height: 1.35; }
+  .chefs :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  @media (max-width: 420px) { .carta :global(.boton) { white-space: normal; } }
   @media (min-width: 1024px) {
-    .editorial { grid-template-columns: 5fr 3fr 4fr; gap: var(--space-6) var(--space-8); align-items: start; }
-    .f1 { grid-column: 1; grid-row: 1 / span 2; }
-    .f2 { grid-column: 2; grid-row: 1; margin-top: var(--space-24); }
-    .f3 { grid-column: 2; grid-row: 2; }
-    .cita { grid-column: 3; grid-row: 1; font-size: 3rem; margin: 0; align-self: end; }
-    .texto { grid-column: 3; grid-row: 2; }
+    .rejilla { grid-template-columns: 4fr 6fr 3fr; align-items: center; gap: var(--space-10); padding-block: var(--space-24); }
+    .plato-1 { margin: 0; transform: rotate(-2deg); }
+    .plato-2 { display: block; transform: rotate(2deg); }
+    .carta { padding: var(--space-16) var(--space-12); }
+    .tiempos h3 { font-size: 1.5rem; }
+    .chefs { grid-template-columns: 1fr; }
+    .chefs li { grid-template-columns: 72px 1fr; align-items: center; gap: var(--space-3); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .plato :global(img) { transition: transform var(--dur) var(--ease-silk); }
+    .plato:hover :global(img) { transform: scale(1.03); }
   }
 </style>

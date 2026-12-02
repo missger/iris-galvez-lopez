@@ -22,6 +22,17 @@ const items: { id: string; label: string; icono: NombreIcono }[] = [
 </nav>
 <Cotiza />
 <InstalarApp />
+<script>
+  // Mide la barra (crece con el tamaño de letra del sistema) y la publica en --barra-alto.
+  const medir = () => {
+    const barra = document.querySelector<HTMLElement>('.barra-app');
+    if (!barra) return;
+    const fijar = () => document.documentElement.style.setProperty('--barra-alto', `${barra.offsetHeight}px`);
+    new ResizeObserver(fijar).observe(barra);
+    fijar();
+  };
+  document.addEventListener('astro:page-load', medir);
+</script>
 
 <style>
   .barra-app {
@@ -33,18 +44,19 @@ const items: { id: string; label: string; icono: NombreIcono }[] = [
   li { display: flex; justify-content: center; }
   li > a {
     display: grid; justify-items: center; gap: 2px; min-height: 56px; width: 100%; padding: 8px 2px 4px;
-    text-decoration: none; color: var(--muted); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.02em;
+    text-decoration: none; color: var(--muted); font-size: min(0.875rem, 14px); font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
   }
   li > a:hover { color: var(--tinta); }
   .accion {
     display: grid; justify-items: center; align-content: center; gap: 2px;
     width: 76px; min-height: 64px; margin-top: -18px; padding: 6px 4px; border: 0; border-radius: var(--radius-control); cursor: pointer;
-    background: var(--rojo); color: var(--noche-fg); font-size: 0.875rem; font-weight: 600; line-height: 1.1; text-align: center;
+    background: var(--rojo); color: var(--noche-fg); font-size: min(0.875rem, 14px); font-weight: 600; line-height: 1.1; text-align: center;
     box-shadow: 0 0 0 4px var(--papel), var(--sombra-rojo);
   }
   @media (prefers-reduced-motion: no-preference) { .accion { transition: transform 150ms var(--ease-silk); } .accion:active { transform: scale(0.96); } }
-  .franja { text-align: center; font-size: 0.875rem; letter-spacing: 0.06em; color: var(--muted); padding: 2px 0 4px; }
-  :global(body) { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .franja { text-align: center; font-size: min(0.875rem, 14px); letter-spacing: 0.06em; color: var(--muted); padding: 2px 0 4px; }
+  /* el alto real de la barra (medido en Base) reserva el espacio bajo el contenido */
+  :global(body) { padding-bottom: var(--barra-alto, calc(96px + env(safe-area-inset-bottom))); }
   @media (min-width: 1024px) {
     .barra-app { display: none; }
     :global(body) { padding-bottom: 0; }

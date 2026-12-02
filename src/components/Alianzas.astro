@@ -24,13 +24,16 @@ const urlLogo = (id: string) => svgs[`../assets/logos/${id}.svg`];
   </div>
 </section>
 <style>
-  .alianzas { border-top: var(--filete); }
-  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-12); border-top: var(--filete); border-left: var(--filete); }
-  li { display: grid; grid-template-rows: 88px auto; gap: var(--space-3); justify-items: center; align-content: center; padding: var(--space-6) var(--space-4); border-right: var(--filete); border-bottom: var(--filete); text-align: center; }
-  .marca { display: grid; place-items: center; width: 100%; height: 88px; filter: grayscale(1); opacity: 0.7; transition: opacity var(--dur-fast) var(--ease-silk); }
+  .alianzas { border-top: var(--filete); padding-block: var(--space-16); }
+  .logos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-8); border-top: var(--filete); border-left: var(--filete); }
+  li { display: grid; grid-template-rows: 64px auto; gap: var(--space-2); justify-items: center; align-content: center; padding: var(--space-4) var(--space-3); border-right: var(--filete); border-bottom: var(--filete); text-align: center; min-width: 0; }
+  .marca { display: grid; place-items: center; width: 100%; height: 64px; filter: grayscale(1); opacity: 0.75; transition: opacity var(--dur-fast) var(--ease-silk); }
   li:hover .marca, li:focus-within .marca { filter: none; opacity: 1; }
-  .marca img { max-width: 150px; max-height: 72px; min-height: 48px; width: auto; height: auto; object-fit: contain; }
-  .rotulo { font-family: var(--font-sans); font-size: 1.125rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; color: var(--tinta); }
-  .rol { font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+  /* táctil: sin hover, los logos van a color */
+  @media (hover: none) { .marca { filter: none; opacity: 1; } }
+  .marca img { max-width: min(132px, 100%); max-height: 56px; width: auto; height: auto; object-fit: contain; }
+  .rotulo { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; letter-spacing: 0.04em; line-height: 1.2; color: var(--tinta); }
+  .rol { font-size: 0.875rem; color: var(--muted); line-height: 1.35; overflow-wrap: anywhere; }
   @media (min-width: 768px) { .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1280px) { .logos { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
 </style>

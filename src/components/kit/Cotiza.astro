@@ -31,7 +31,7 @@ const vacia = { tipo: null, fecha: '', invitados: '', nombre: '', empresa: '', m
       <label for="c-fecha">Fecha estimada</label>
       <input id="c-fecha" name="fecha" type="text" autocomplete="off" placeholder="Ej.: marzo 2027" maxlength="60" />
       <label for="c-invitados">N.º de invitados</label>
-      <input id="c-invitados" name="invitados" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 120" maxlength="20" />
+      <input id="c-invitados" name="invitados" type="text" autocomplete="off" placeholder="Ej.: 120" maxlength="40" />
     </fieldset>
     <fieldset data-paso="3" hidden>
       <legend>¿Quién organiza?</legend>
@@ -58,7 +58,7 @@ const vacia = { tipo: null, fecha: '', invitados: '', nombre: '', empresa: '', m
 </dialog>
 
 <script>
-  import { enlaceWhatsApp, enlaceCorreo, type Solicitud } from '../../lib/cotiza';
+  import { enlaceWhatsApp, enlaceCorreo, accionEnter, type Solicitud } from '../../lib/cotiza';
   import type { TipoEvento } from '../../data/servicios';
 
   function iniciar() {
@@ -101,8 +101,15 @@ const vacia = { tipo: null, fecha: '', invitados: '', nombre: '', empresa: '', m
       conPuntero = false;
     };
     form.onkeydown = (e) => {
-      const el = e.target as HTMLElement;
-      if (e.key === 'Enter' && el.tagName === 'INPUT') { e.preventDefault(); if (paso < pasos.length - 1) ir(paso + 1); else wa.click(); }
+      const el = e.target as HTMLInputElement;
+      if (e.key !== 'Enter' || el.tagName !== 'INPUT') return;
+      e.preventDefault();
+      if (el.type === 'radio') { ir(Math.min(paso + 1, pasos.length - 1)); return; }
+      const campos = [...pasos[paso].querySelectorAll<HTMLInputElement>('input:not([type="radio"]), textarea')];
+      const i = campos.indexOf(el);
+      const accion = accionEnter(i, campos.length, paso, pasos.length);
+      if (accion === 'campo') campos[i + 1].focus();
+      else if (accion === 'paso') ir(paso + 1);
     };
     wa.onclick = () => { actualizar(); setTimeout(() => d.close(), 300); };
     mail.onclick = () => { actualizar(); setTimeout(() => d.close(), 300); };
