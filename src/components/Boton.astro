@@ -34,9 +34,9 @@ const clases = ['boton', `boton--${variante}`, cls];
     transition: transform var(--dur-fast) var(--ease-silk), opacity var(--dur-fast) var(--ease-silk);
   }
   .boton:active { transform: scale(0.97); }
-  .boton--primario { background: var(--rojo); color: #FFFBF7; }
+  .boton--primario { background: var(--rojo); color: var(--noche-fg); }
   .boton--secundario { background: transparent; color: var(--ss-foreground); box-shadow: inset 0 0 0 1px currentColor; }
-  .boton--claro { background: #FFFBF7; color: var(--rojo); }
+  .boton--claro { background: var(--noche-fg); color: var(--rojo); }
   @media (hover: hover) {
     .boton--primario:hover { background: var(--rojo-hover); }
     .boton--secundario:hover, .boton--claro:hover { opacity: 0.85; }

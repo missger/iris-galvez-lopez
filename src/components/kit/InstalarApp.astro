@@ -38,12 +38,12 @@
     bottom: calc(108px + env(safe-area-inset-bottom)); max-width: 520px; margin-inline: auto;
     display: flex; gap: var(--space-3); align-items: center; justify-content: space-between; flex-wrap: wrap;
     padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--carbon); color: var(--noche-fg);
-    border-top: 1px solid var(--oro); box-shadow: 0 8px 24px rgb(0 0 0 / 0.3); font-size: 0.875rem;
+    border-top: 1px solid var(--oro); box-shadow: var(--sombra); font-size: 0.875rem;
   }
   .instalar[hidden] { display: none; }
   .instalar p { flex: 1 1 200px; }
   .botones { display: flex; gap: var(--space-2); }
   button { min-height: var(--tap); padding: 0 var(--space-4); border-radius: var(--radius-control); font: inherit; font-weight: 600; cursor: pointer; border: 0; }
-  .si { background: var(--rojo); color: #FFFBF7; }
+  .si { background: var(--rojo); color: var(--noche-fg); }
   .no { background: transparent; color: inherit; text-decoration: underline; }
 </style>

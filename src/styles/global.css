@@ -68,7 +68,7 @@ button { font: inherit; color: inherit; }
   background: var(--carbon); color: var(--noche-fg);
 }
 /* Bloque rojo (CTA final) */
-.rojo { background: var(--rojo); color: var(--noche-fg); --ss-muted-foreground: #FFE4E1; }
+.rojo { background: var(--rojo); color: var(--noche-fg); --ss-muted-foreground: var(--rojo-claro); }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

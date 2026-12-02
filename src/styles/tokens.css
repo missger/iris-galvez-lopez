@@ -14,17 +14,23 @@
 :root {
   --marfil: #FCF1E7;     /* fondo: mantel */
   --papel: #FFFCF9;      /* tarjetas */
-  --tinta: #0E0A07;      /* texto (18,9:1 sobre marfil) */
-  --muted: #554E49;      /* texto secundario (7,4:1 sobre marfil) */
+  --tinta: #0E0A07;      /* texto (17,7:1 sobre marfil) */
+  --muted: #554E49;      /* texto secundario (7,3:1 sobre marfil) */
   --linea: #C6B8AA;
-  --rojo: #CB001C;       /* acción · Perú (5,6:1 con blanco) */
+  --rojo: #CB001C;       /* acción · Perú (5,7:1 con texto claro; 5,3:1 sobre marfil) */
   --rojo-hover: #A30014;
   --carbon: #141010;     /* escenas de noche: alfombra roja */
   --carbon-2: #211B1A;   /* tarjetas sobre carbón */
   --noche-fg: #FFFBF7;
-  --noche-muted: #C9BDB3; /* 10,6:1 sobre carbón */
+  --noche-muted: #C9BDB3; /* 10,3:1 sobre carbón */
   --noche-linea: #3A302D;
-  --oro: #C9A55C;        /* dorado de salón: solo filetes, iconos y texto ≥24px sobre carbón (8,0:1) */
+  --oro: #C9A55C;        /* dorado de salón: solo filetes, iconos y texto sobre carbón (8,1:1) */
+  --blanco: #FFFFFF;     /* hoja de bienestar y campos */
+  --negro: #000000;      /* fondo de pantalla de los reels */
+  --rojo-claro: #FFE4E1; /* texto secundario sobre el bloque rojo (4,9:1) */
+  --velo: rgb(20 16 16 / 0.62);   /* fondo del modal */
+  --sombra: 0 8px 24px rgb(0 0 0 / 0.3);
+  --sombra-rojo: 0 6px 16px rgb(203 0 28 / 0.28);
 
   --ss-background: var(--marfil); --ss-surface: var(--papel); --ss-foreground: var(--tinta);
   --ss-muted-foreground: var(--muted); --ss-border: var(--linea);

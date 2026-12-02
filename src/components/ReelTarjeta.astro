@@ -19,11 +19,11 @@ const { reel } = Astro.props;
 <style>
   .reel { display: grid; gap: var(--space-3); }
   .reel-pantalla {
-    position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: #000;
+    position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--negro);
     border: 1px solid var(--oro); padding: 6px;
   }
   .reel-pantalla :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .reel-pantalla :global(iframe) { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border: 0; background: #000; }
+  .reel-pantalla :global(iframe) { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border: 0; background: var(--negro); }
   .play {
     position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 999px; border: 1px solid var(--oro);
     display: grid; place-items: center; cursor: pointer;
