@@ -16,3 +16,38 @@
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* ── El hilo rojo ─────────────────────────────────────────────────────────────
+   Tramos: línea vertical por sección que se tira con el scroll (scaleY + opacity).
+   Carrete: la espiral del hero gira con el scroll de la página. Cierre: la espiral del CTA se enrolla.
+   Ruta del mapa: una máscara se despliega (scaleY) sobre la ruta Chiclayo → Lima → Santiago.
+   Solo .hilo-on (puesto por hilo.ts) oculta el estado inicial: sin JS o con reduced-motion todo se ve completo. */
+.seccion, .cta-final { position: relative; }
+.tramo {
+  position: absolute; top: 0; bottom: 0; width: 2px; pointer-events: none; z-index: 1;
+  left: max(8px, calc((100vw - var(--content-max)) / 2 + var(--page-inset) / 2 - 1px));
+  background: var(--rojo); transform-origin: 50% 0;
+}
+@media (min-width: 1024px) { .tramo { left: max(16px, calc((100vw - var(--content-max)) / 2 + var(--page-inset) / 2 - 1px)); } }
+
+@keyframes tirar { 0% { opacity: 0; transform: scaleY(0); } 6% { opacity: 1; } 100% { opacity: 1; transform: scaleY(1); } }
+@keyframes girar { to { transform: rotate(720deg); } }
+@keyframes enrollar { from { transform: rotate(-540deg) scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes desplegar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-hilo-carrete], [data-hilo-cierre] { transform-box: fill-box; transform-origin: 50% 50%; }
+  @supports (animation-timeline: view()) {
+    .hilo-on [data-hilo-tramo] { animation: tirar linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .hilo-on [data-hilo-carrete] { animation: girar linear both; animation-timeline: scroll(root); }
+    .hilo-on [data-hilo-cierre] { animation: enrollar linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+    .hilo-on [data-mapa] { view-timeline-name: --mapa; }
+    .hilo-on [data-hilo-ruta-mascara] { animation: desplegar linear both; animation-timeline: --mapa; animation-range: entry 20% cover 60%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .hilo-on [data-hilo-tramo], .hilo-on [data-hilo-cierre], .hilo-on [data-hilo-ruta-mascara] { transition: transform 1.2s var(--ease-silk), opacity 1.2s var(--ease-silk); }
+    .hilo-on [data-hilo-tramo]:not(.is-tirado) { opacity: 0; transform: scaleY(0); }
+    .hilo-on [data-hilo-cierre]:not(.is-tirado) { opacity: 0; transform: rotate(-540deg) scale(0.6); }
+    .hilo-on [data-mapa]:not(.is-tirado) [data-hilo-ruta-mascara] { transform: scaleY(0); }
+  }
+}

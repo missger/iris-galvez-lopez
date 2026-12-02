@@ -1,0 +1,26 @@
+---
+import MapaDestinos from './MapaDestinos.astro';
+import Boton from './Boton.astro';
+import Tramo from './Tramo.astro';
+---
+<section id="destinos" class="seccion destinos" aria-labelledby="destinos-titulo">
+  <Tramo />
+  <div class="contenedor">
+    <div class="cabeza">
+      <div>
+        <p class="eyebrow">Viajes</p>
+        <h2 id="destinos-titulo" class="display titulo">Destinos <em>con alma</em></h2>
+      </div>
+      <p class="bajada">Del norte del Perú a mi hogar en Santiago: un hilo rojo que une sabores, plazas y personas. Toca cada punto del mapa.</p>
+    </div>
+    <MapaDestinos />
+    <div class="cta"><Boton cotiza tipo="viaje" variante="secundario" icono="avion">Diseñemos una ruta para tu grupo</Boton></div>
+  </div>
+</section>
+<style>
+  .destinos { background: var(--marfil); border-top: var(--filete); }
+  .cabeza { display: grid; gap: var(--space-6); margin-bottom: var(--space-12); }
+  .cta { margin-top: var(--space-12); }
+  @media (max-width: 420px) { .cta :global(.boton) { white-space: normal; text-align: left; } }
+  @media (min-width: 1024px) { .cabeza { grid-template-columns: 1fr 1fr; align-items: end; gap: var(--space-16); } }
+</style>

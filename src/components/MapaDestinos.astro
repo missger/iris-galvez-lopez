@@ -1,0 +1,83 @@
+---
+/* Mapa mínimo Perú–Chile con la ruta del hilo rojo (Chiclayo → Lima → Santiago).
+   Cada punto es un botón que abre su panel (foto + frase). Sin JS: los 3 paneles visibles. */
+import Foto from './Foto.astro';
+import { destinos } from '../data/destinos';
+import { mapa } from '../data/mapa';
+const H = mapa.alto;
+const pt = destinos.map((d) => ({ ...d, cx: d.x, cy: (d.y / 100) * H }));
+const [a, b, c] = pt;
+// Curva suave que enhebra los tres puntos (sale al mar entre Lima y Santiago, como un vuelo)
+const ruta = `M${a.cx} ${a.cy} C${a.cx + 10} ${a.cy + 8} ${b.cx - 8} ${b.cy - 12} ${b.cx} ${b.cy} S${c.cx - 40} ${c.cy - 60} ${c.cx} ${c.cy}`;
+---
+<div class="mapa" data-mapa>
+  <figure class="lienzo">
+    <svg viewBox={`0 0 100 ${H}`} role="img" aria-labelledby="mapa-desc" class="svg">
+      <desc id="mapa-desc">Mapa de Perú y Chile con la ruta Chiclayo, Lima y Santiago.</desc>
+      <defs>
+        <linearGradient id="desvanecer" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.86" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask id="m-paises"><rect width="100" height={H} fill="url(#desvanecer)" /></mask>
+        <mask id="m-ruta" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height={H}>
+          <rect class="cortina" data-hilo-ruta-mascara width="100" height={H} fill="#fff" />
+        </mask>
+      </defs>
+      <g mask="url(#m-paises)" class="paises">
+        <path d={mapa.peru} />
+        <path d={mapa.chile} />
+      </g>
+      <text x="44" y={H * 0.2} class="pais">PERÚ</text>
+      <text x="80" y={H * 0.62} class="pais">CHILE</text>
+      <path d={ruta} class="ruta" data-hilo-ruta mask="url(#m-ruta)" />
+    </svg>
+    {pt.map((d) => (
+      <button type="button" class="punto" style={`left:${d.cx}%;top:${d.y}%`} data-destino={d.id} aria-controls={`destino-${d.id}`} aria-label={`${d.nombre}, ${d.pais}`}>
+        <span class="aro" aria-hidden="true"></span><span class="etiqueta">{d.nombre}</span>
+      </button>
+    ))}
+  </figure>
+  <div class="paneles">
+    {pt.map((d) => (
+      <article id={`destino-${d.id}`} class="panel" data-panel={d.id} aria-labelledby={`t-${d.id}`}>
+        <Foto id={d.foto} alt={d.alt} sizes="(min-width: 1024px) 34vw, 100vw" widths={[360, 480, 640, 800]} />
+        <div class="txt">
+          <h3 id={`t-${d.id}`} class="display">{d.nombre} <span>{d.pais}</span></h3>
+          <p>{d.frase}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+<script>
+  import '../scripts/mapa';
+</script>
+<style>
+  .mapa { display: grid; gap: var(--space-8); }
+  .lienzo { position: relative; width: min(100%, 240px); margin-inline: auto; }
+  .svg { width: 100%; height: auto; overflow: visible; }
+  .paises path { fill: var(--papel); stroke: var(--linea); stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+  .pais { font-family: var(--font-sans); font-size: 4px; letter-spacing: 1px; fill: var(--muted); }
+  .ruta { fill: none; stroke: var(--rojo); stroke-width: 2px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .cortina { transform-box: fill-box; transform-origin: 50% 0; }
+  .punto {
+    position: absolute; transform: translate(-22px, -22px); width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .aro { width: 14px; height: 14px; border-radius: 999px; background: var(--rojo); box-shadow: 0 0 0 4px var(--marfil), 0 0 0 5px var(--rojo); transition: transform var(--dur-fast) var(--ease-silk); }
+  .punto[aria-expanded='true'] .aro, .punto:hover .aro { transform: scale(1.3); }
+  .etiqueta { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .punto[data-destino='santiago'] .etiqueta { left: auto; right: 40px; }
+  .paneles { display: grid; gap: var(--space-10); }
+  .panel { display: grid; gap: var(--space-4); }
+  .panel[hidden] { display: none; }
+  .panel :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .panel h3 { font-size: 2rem; line-height: 1.05; }
+  .panel h3 span { font-family: var(--font-sans); font-size: 0.875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rojo); margin-left: var(--space-2); }
+  .panel p { color: var(--muted); font-size: 1.125rem; }
+  @media (min-width: 1024px) {
+    .mapa { grid-template-columns: 5fr 6fr; gap: var(--space-16); align-items: start; }
+    .lienzo { width: min(100%, 340px); position: sticky; top: 96px; }
+    .panel :global(img) { aspect-ratio: 4 / 3; }
+  }
+</style>

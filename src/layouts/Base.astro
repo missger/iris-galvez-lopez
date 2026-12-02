@@ -58,6 +58,7 @@ const ld = {
     <slot />
     <script>
       import '../scripts/reveal';
+      import '../scripts/hilo';
     </script>
     {import.meta.env.PROD && (
       <script is:inline define:vars={{ swUrl: ruta('/sw.js') }}>
